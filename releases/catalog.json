@@ -1,0 +1,519 @@
+{
+  "scope": "Historical update archive, not a tested universal upgrade chain. No release installer is included.",
+  "baseline": "0.4.3 standalone APIS, confirmed by maintainer; HIVE was an early concept.",
+  "latest_observed_core_version": "0.5.7",
+  "artifacts": [
+    {
+      "name": "APIS-Patch-0.4.5.zip",
+      "bytes": 97244,
+      "sha256": "12629398c8205da7fc044c88700a3af65be462e35c14008183036544474aa792",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_4_5-bootstrap-v1",
+          "from_versions": [
+            "0.4.3",
+            "0.4.4"
+          ],
+          "to_version": "0.4.5",
+          "signature": "unsigned historical patch",
+          "payload_hashes_verified": 23
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.4.5.zip"
+    },
+    {
+      "name": "APIS-Patch-0.4.6.zip",
+      "bytes": 49029,
+      "sha256": "ce534dc53cecbbb33601dd2d40ff9d8141df5113e3b466b1aa02b00582b35078",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_4_6-node-history-v1",
+          "from_versions": [
+            "0.4.5"
+          ],
+          "to_version": "0.4.6",
+          "signature": "unsigned historical patch",
+          "payload_hashes_verified": 9
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.4.6.zip"
+    },
+    {
+      "name": "APIS-0.5.1-Update.zip",
+      "bytes": 106903,
+      "sha256": "ef818e4f7ad535ece2dd1e3ff49ca60b41e13907c5e0e72be291d42f4c56ad3a",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis051-bootstrap-certificate",
+          "from_versions": [
+            "0.5.0"
+          ],
+          "to_version": "0.5.0",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 3
+        },
+        {
+          "id": "apis-0_5_1-network-plugins",
+          "from_versions": [
+            "0.5.0"
+          ],
+          "to_version": "0.5.1",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 24
+        }
+      ],
+      "path": "releases/archive/APIS-0.5.1-Update.zip"
+    },
+    {
+      "name": "APIS-0.5.2-Update.zip",
+      "bytes": 121607,
+      "sha256": "4822fe43c12ff516c9e71ffe77f8739782936c5c32cc50830bfbbc3e8665d9ae",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis052-bootstrap-certificate",
+          "from_versions": [
+            "0.5.0"
+          ],
+          "to_version": "0.5.0",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 3
+        },
+        {
+          "id": "apis-0_5_2-network-plugins",
+          "from_versions": [
+            "0.5.0",
+            "0.5.1"
+          ],
+          "to_version": "0.5.2",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 27
+        }
+      ],
+      "path": "releases/archive/APIS-0.5.2-Update.zip"
+    },
+    {
+      "name": "APIS-0.5.3-Update.zip",
+      "bytes": 56301,
+      "sha256": "a13a40344e92fffca8f96d7b2233467c0d8012584e891e2014ba7c3c340a5ddd",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_3-account-delete",
+          "from_versions": [
+            "0.5.2"
+          ],
+          "to_version": "0.5.3",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 12
+        }
+      ],
+      "path": "releases/archive/APIS-0.5.3-Update.zip"
+    },
+    {
+      "name": "APIS-0.5.5-Update.zip",
+      "bytes": 48144,
+      "sha256": "de684bb8d197c0d0638921acff98267f87d83d8ef55ceed84f70355395ac8e46",
+      "status": "withheld_pending_review"
+    },
+    {
+      "name": "APIS-Cumulative-0.4.3-to-0.5.5-r1.zip",
+      "bytes": 2553581,
+      "sha256": "148ef9fbe54ae825b78e67dfb16ff10130d012a5b79bafd8e08a84dffb2a6853",
+      "status": "withheld_pending_review"
+    },
+    {
+      "name": "APIS-Patch-0.5.4.zip",
+      "bytes": 79011,
+      "sha256": "907d2333615d4816584eb14c726a7ca10130c06fc16ce0cef216c4220c0d9062",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_4-timezone-privacy",
+          "from_versions": [
+            "0.5.3"
+          ],
+          "to_version": "0.5.4",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 15
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.4.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-auto-proxy-r2.zip",
+      "bytes": 77860,
+      "sha256": "70b18ac69fefadfb776d2d37cda86d97b3501f8df553924f93e7b56d6831ac0d",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-auto-proxy-r2",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 15
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-auto-proxy-r2.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-browser-update-r1.zip",
+      "bytes": 48049,
+      "sha256": "d20b6d8f93b1d9e74a8b243dd292c3f81e9bfa45a5242698ee3a2eb868c56b9a",
+      "status": "superseded_not_uploaded"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-browser-update-r2.zip",
+      "bytes": 52929,
+      "sha256": "c32ff2117b91760b12599fbc84ed6d23c356aab6820cc374664e8b7c384d17d4",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-browser-update-r2",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 10
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-browser-update-r2.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-close-release-r1.zip",
+      "bytes": 92174,
+      "sha256": "7ed0bbdf1e543df7c3d3cfbaf2fabcae69ef3631bb6eb503b431b958f875a288",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-close-release-r1",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 18
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-close-release-r1.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-discovery-r1.zip",
+      "bytes": 120454,
+      "sha256": "e14910c14a558d97eaf6a664374aadbc0dcda56885d302b349e4c8c362056b0d",
+      "status": "historical_archive",
+      "review_note": "Manual review: hostname-based manager defaults in historical code, not account identifiers or credentials. This archive preserves those legacy defaults; it is not a generic fleet deployment configuration.",
+      "patches": [
+        {
+          "id": "apis-0_5_5-lan-discovery-r1",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 20
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-discovery-r1.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-input-r1.zip",
+      "bytes": 12604,
+      "sha256": "ed69e0f6316108b52d98ea430ac607d7c7c121d5362a4afc34b217f885f1b15e",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-input-r1",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 3
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-input-r1.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-input-r2.zip",
+      "bytes": 12733,
+      "sha256": "6dcc6784cc7bc4cc2f7db48e9d0c6573f9b5ce8ae2708779b0c3abbcfeeabad4",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-input-r2",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 3
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-input-r2.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-input-r3.zip",
+      "bytes": 12783,
+      "sha256": "73823fbccdae54491aee39375b761cdce4cc700e897e57db84bd8be566d1be45",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-input-r3",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 3
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-input-r3.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-login-node-r1.zip",
+      "bytes": 78730,
+      "sha256": "8566361b43bbdd81f3df3be06d5f3382c88c833560d608d364eb9d34feb466f4",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-login-node-r1",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 15
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-login-node-r1.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-profile-import-r2.zip",
+      "bytes": 95711,
+      "sha256": "c2c3d224fdf2ad7a5b2dc7d4c71a4e0f599f63c3a145cd2e6bb14aafad19ac14",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-profile-import-r2",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 18
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-profile-import-r2.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5-usability-r2.zip",
+      "bytes": 58618,
+      "sha256": "caab0ea398ecc8da0a5a8d76ee851579e3ba9696b9f63e0f885b4fcb47f9e747",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-native-usability-r2",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 11
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5-usability-r2.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.5.zip",
+      "bytes": 52983,
+      "sha256": "9c181ee3460d0bb58b33317255be699c92e756fb7363030a953389ab3a41c59f",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_5-douyin-login-state",
+          "from_versions": [
+            "0.5.4"
+          ],
+          "to_version": "0.5.5",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 10
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.5.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.6-queen-entry-r1.zip",
+      "bytes": 26411,
+      "sha256": "70dd3e976588db439ad57caafd743c6a08cb7cd0fc570fbc7a26b8b5686e83a4",
+      "status": "superseded_not_uploaded"
+    },
+    {
+      "name": "APIS-Patch-0.5.6-queen-window-r4.zip",
+      "bytes": 27041,
+      "sha256": "80e00352d2ff893faad94f0f86833d13e4d64725c68673e7e930b55b8198df1f",
+      "status": "historical_archive",
+      "review_note": "Manual review: hostname-based manager defaults in historical code, not account identifiers or credentials. This archive preserves those legacy defaults; it is not a generic fleet deployment configuration.",
+      "patches": [
+        {
+          "id": "apis-0_5_6-queen-window-20261109-r4",
+          "from_versions": [
+            "0.5.6"
+          ],
+          "to_version": "0.5.6",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 5
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.6-queen-window-r4.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.6-resources-r3.zip",
+      "bytes": 68553,
+      "sha256": "27443d7512b9fe677132f818812dcc352f8c9c091b374b2a5913f68915e136ac",
+      "status": "historical_archive",
+      "review_note": "Manual review: hostname-based manager defaults in historical code, not account identifiers or credentials. This archive preserves those legacy defaults; it is not a generic fleet deployment configuration.",
+      "patches": [
+        {
+          "id": "apis-0_5_6-resources-20261109-r3",
+          "from_versions": [
+            "0.5.5"
+          ],
+          "to_version": "0.5.6",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 12
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.6-resources-r3.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.6-resources-r1.zip",
+      "bytes": 65747,
+      "sha256": "be29f2f834c6b6e60b66147107342c595c04e0c1e849722a4bdae35fb0259e2d",
+      "status": "superseded_not_uploaded"
+    },
+    {
+      "name": "APIS-Patch-0.5.6-resources-r2.zip",
+      "bytes": 68543,
+      "sha256": "60dbf297ec505efa7826fd38f83fd6f7df00d775eb46f8e4dde28db6029f3793",
+      "status": "superseded_not_uploaded"
+    },
+    {
+      "name": "APIS-0.5.6-ledger-capacity-r2-20261116.zip",
+      "bytes": 49597,
+      "sha256": "b08407a4a3b7955b52a38d1e2a6af4f4c47263203defcefc69a7465a9c3aaca1",
+      "status": "withheld_pending_review"
+    },
+    {
+      "name": "APIS-Patch-0.5.0-r3.zip",
+      "bytes": 112932,
+      "sha256": "8b6120e3032fbd4bde26dda5ee8966e0e71665996a166f30a89bfe1d007d1430",
+      "status": "historical_archive",
+      "patches": [
+        {
+          "id": "apis-0_5_0-security-ui-v3",
+          "from_versions": [
+            "0.4.13",
+            "0.4.14"
+          ],
+          "to_version": "0.5.0",
+          "signature": {
+            "verified": true,
+            "key_id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+            "algorithm": "RSA-PKCS1-SHA256"
+          },
+          "payload_hashes_verified": 37
+        }
+      ],
+      "path": "releases/archive/APIS-Patch-0.5.0-r3.zip"
+    },
+    {
+      "name": "APIS-Patch-0.5.7-Standard-Facebook-Local-Recovery-r1.zip",
+      "bytes": 51154,
+      "sha256": "cdcd739d3ccf418f72b2d6099f45a2dc05098db5e7be094fff66f13a7936d2b1",
+      "status": "withheld_pending_review"
+    }
+  ]
+}

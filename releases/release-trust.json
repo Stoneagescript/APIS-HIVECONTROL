@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "algorithm": "RSA-PKCS1-SHA256",
+  "keys": [
+    {
+      "id": "5940f653d8bd74664ad282b03a97a1c1803c64460c76892546ef2e8a1b078943",
+      "kty": "RSA",
+      "n": "tPY9lOW_BlOUPeoygGYAStWz_i4RRMUnBZqIJU-bq-cwpxWYUkVjGwQ3gjX3eGrXZK4T9YmhH5LtLFwah1qnWIeBb1z7QMAcIIfVWnabEkj6y1gQzsIDDE7-ic_nkpdHC5fSt4XjV-72gCADUqJyrRgHVrP_NjSBDE61_Ak1g3I56EW8bweY5tbWntOrFNqUUUCDcSa0QivS_0-b8Oet9JAMgWiSblX0O2TQfHefVCkMJINcKrC22Z_XliEtvgIVhGTeT6j15NTZGsBxj9zA9p4ygWaLY6abRPe3veCRE50fO_IU8bMEPyiD5wNRJSZR4PjqO2QwqJe23oC9V2MqfsMGaSrx4ZYNbDXv81TP8FE4uoHE2rgfH_pdgO5ETE2ia_qPiv05iDFraKRMp3RowLQRkV8-5nVf60tGFYkKIInsezfinm5Z7lwu-PLDZgM7dB_bwIxtimvOU85maA10QBG1TUVW5Wvv3H_1Gaf36SG9QmFUfD_nGsNsneJSjE8j",
+      "e": "AQAB"
+    }
+  ],
+  "purpose": "APIS production releases",
+  "generatedAt": "2026-11-04T02:51:24.777Z"
+}

@@ -52,6 +52,10 @@ flowchart LR
 
 The current operational workflow uses SSH → local APIS. An HTTPS gateway with worker-initiated polling also exists in the local implementation, but this repository does not yet deliver it as a complete, verified public deployment. Historical node diagnostics do not establish end-to-end platform workflow validation. See the [deployment and HIVE notes](docs/distributed-deployment.md) for scope.
 
+### Version history and update purpose
+
+APIS **0.4.3 already ran independently**; HIVE was an early concept at that time. Read the [release history and fixes](CHANGELOG.md) for why each update was made, exact compatibility limits, and historical patch downloads through the latest reviewed versions. The latest observed local core is 0.5.7; its generic public upgrade path is not yet established.
+
 ### Repository status
 
 **This is an initial public source publication, not yet a complete buildable distribution.**
@@ -60,6 +64,7 @@ Available now:
 
 - Python client and Windows DPAPI credential helpers.
 - Agent command JSON Schema.
+- Reviewed historical patches, update packages, checksums, and per-update fix notes.
 - Authentication, deployment, contribution, and security notes.
 
 Still being prepared:
@@ -126,11 +131,15 @@ APIS 负责本机浏览器与受控 API；执行机保留自己的运行环境�
 
 当前业务采用 **SSH → 本机 APIS**。本地已有 HTTPS 网关与 Worker 主动拉取实现，但尚未作为完整、经过公共部署验收的产品在本仓库交付。历史节点诊断不能代替平台业务链路验收，详见[分布式部署与 HIVE](docs/distributed-deployment.md)。
 
+### 版本演进与更新目的
+
+**APIS 0.4.3已能独立运行，HIVE当时仍是早期理念。** [版本历史与修复说明](CHANGELOG.md)记录每次更新要解决的问题、适用基线、已公开补丁和待整理缺口。当前本机核心观察到0.5.7，通用公开升级链尚未确立，不把专用补丁当作全量更新。
+
 ### 当前公开进度
 
 **这是首批源码公开，尚不是完整可构建的发行版。**
 
-已公开 Python 客户端、Windows DPAPI 凭据辅助代码、接口 Schema，以及认证和部署等文档。完整桌面端与服务端源码、HIVE 服务、公共配置模板、构建脚本、依赖锁定、全新机器安装验收和安装包仍在整理，许可证和第三方声明也待补齐。
+已公开 Python 客户端、Windows DPAPI 凭据辅助代码、接口 Schema、已审查历史补丁及其校验和，以及每次更新目的、认证和部署等文档。完整桌面端与服务端源码、HIVE 服务、公共配置模板、构建脚本、依赖锁定、全新机器安装验收和安装包仍在整理，许可证和第三方声明也待补齐。
 
 来源安装声明版本为 `0.5.7`，不代表已完成 GitHub 正式发版。本仓库目前不提供安装包或自动更新服务；账号、Cookie、令牌、代理密码、签名私钥及私有任务数据库均不上传。
 
