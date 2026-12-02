@@ -1,0 +1,23 @@
+# Local state and dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+data/
+profiles/
+private/
+state/
+logs/
+*.log
+*.dpapi
+*.sqlite*
+*.db
+*.pem
+*.key
+*.pfx
+*.p12
+dist/
+artifacts/

@@ -1,0 +1,1835 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APIS Agent Command v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "api_version": {
+      "const": 1
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+    },
+    "operation": {
+      "enum": [
+        "account.release",
+        "publish.upload",
+        "publish.submit_once",
+        "publish.status",
+        "node.list",
+        "node.preview",
+        "node.create",
+        "node.update",
+        "node.check",
+        "node.monitor",
+        "request.cancel",
+        "security.status",
+        "capabilities",
+        "status",
+        "request.get",
+        "account.pause",
+        "account.review_legacy_renderer",
+        "account.recover_legacy_renderer",
+        "account.review_local_renderer",
+        "account.recover_local_renderer",
+        "account.review_renderer",
+        "account.recover_renderer",
+        "account.resume",
+        "account.discard_empty",
+        "login.status",
+        "account.create",
+        "account.update",
+        "account.open",
+        "account.close",
+        "account.inspect",
+        "page.navigate",
+        "page.read",
+        "page.click",
+        "page.fill",
+        "page.press",
+        "page.screenshot",
+        "resources.status",
+        "resources.set",
+        "privacy.status",
+        "network.status",
+        "network.start",
+        "network.stop",
+        "cookies.import",
+        "cookies.preview",
+        "account.import",
+        "cookies.export",
+        "recording.start",
+        "recording.stop",
+        "recording.capture",
+        "recording.status"
+      ]
+    },
+    "worker_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "account_id": {
+      "type": "string"
+    },
+    "binding_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "args": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "api_version",
+    "request_id",
+    "operation"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.release"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "publish.upload"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "selector": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "selector",
+              "files"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "publish.submit_once"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "selector": {
+                "type": "string"
+              },
+              "publication_id": {
+                "type": "string"
+              },
+              "authorization_ref": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "selector",
+              "publication_id",
+              "authorization_ref"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "publish.status"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "publication_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "publication_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "node.list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "node.preview"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "proxyUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "proxyUrl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "node.create"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "notes": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "routeMode": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "direct",
+                  "system"
+                ]
+              },
+              "proxyUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "proxyUrl"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "node.update"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "node_id": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "notes": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "region": {
+                "type": "string"
+              },
+              "routeMode": {
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "direct",
+                  "system"
+                ]
+              },
+              "proxyUrl": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "node_id",
+              "revision"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "node.check"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "node_id": {
+                "type": "string"
+              },
+              "bandwidth": {
+                "type": "boolean"
+              },
+              "refreshRegion": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "node_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "node.monitor"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "intervalSeconds": {
+                "type": "integer",
+                "minimum": 30,
+                "maximum": 3600
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "request.cancel"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "request_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "request_id"
+            ]
+          }
+        },
+        "required": [
+          "args"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "security.status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "capabilities"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "status"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "request.get"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "request_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "request_id"
+            ]
+          }
+        },
+        "required": [
+          "args"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.pause"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "account_verification_required",
+                  "operation_unknown"
+                ]
+              }
+            },
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.review_legacy_renderer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ticket": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ticket"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.recover_legacy_renderer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ticket": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ticket"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.review_local_renderer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ticket": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ticket"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.recover_local_renderer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "handoff_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "handoff_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.review_renderer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ticket": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ticket"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.recover_renderer"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "ticket": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ticket"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.resume"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.discard_empty"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "login.status"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.create"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "account": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "web",
+                      "facebook",
+                      "instagram",
+                      "douyin",
+                      "xiaohongshu",
+                      "tiktok"
+                    ]
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "persistent"
+                    ]
+                  },
+                  "nodeId": {
+                    "type": "string"
+                  },
+                  "storageState": {
+                    "type": "object",
+                    "description": "Explicit full session import: scoped cookies and origins/localStorage; no IndexedDB"
+                  },
+                  "startURL": {
+                    "type": "string"
+                  },
+                  "proxyUrl": {
+                    "type": "string"
+                  },
+                  "direct": {
+                    "type": "boolean"
+                  },
+                  "systemProxy": {
+                    "type": "boolean"
+                  },
+                  "upstreamMode": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "direct",
+                      "system"
+                    ]
+                  },
+                  "expectedUsername": {
+                    "type": "string"
+                  },
+                  "expectedIP": {
+                    "type": "string"
+                  },
+                  "cookies": {
+                    "description": "Cookie array, supported JSON object, or JSON/Netscape text"
+                  },
+                  "environment": {
+                    "type": "object",
+                    "description": "Legacy preferences retained for compatibility; ignored since 0.4.8. Runtime uses native language, timezone and user agent.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "locale": {
+                        "type": "string"
+                      },
+                      "timezone": {
+                        "type": "string"
+                      },
+                      "userAgent": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "dataSaver": {
+                    "type": "boolean"
+                  },
+                  "timezonePolicy": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "native"
+                    ],
+                    "description": "Use fresh measured SOCKS exit timezone, or preserve native timezone; language and UA remain native."
+                  },
+                  "privacyMode": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "on",
+                      "off"
+                    ],
+                    "description": "Privacy restrictions default on for every region and route; explicit off is preserved. Native consistent device identity. Change while closed."
+                  }
+                },
+                "required": [
+                  "name",
+                  "platform"
+                ]
+              }
+            },
+            "required": [
+              "account"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.update"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "account": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "platform": {
+                    "type": "string",
+                    "enum": [
+                      "web",
+                      "facebook",
+                      "instagram",
+                      "douyin",
+                      "xiaohongshu",
+                      "tiktok"
+                    ]
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "persistent"
+                    ]
+                  },
+                  "nodeId": {
+                    "type": "string"
+                  },
+                  "storageState": {
+                    "type": "object",
+                    "description": "Explicit full session import: scoped cookies and origins/localStorage; no IndexedDB"
+                  },
+                  "startURL": {
+                    "type": "string"
+                  },
+                  "proxyUrl": {
+                    "type": "string"
+                  },
+                  "direct": {
+                    "type": "boolean"
+                  },
+                  "systemProxy": {
+                    "type": "boolean"
+                  },
+                  "upstreamMode": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "direct",
+                      "system"
+                    ]
+                  },
+                  "expectedUsername": {
+                    "type": "string"
+                  },
+                  "expectedIP": {
+                    "type": "string"
+                  },
+                  "cookies": {
+                    "description": "Cookie array, supported JSON object, or JSON/Netscape text"
+                  },
+                  "environment": {
+                    "type": "object",
+                    "description": "Legacy preferences retained for compatibility; ignored since 0.4.8. Runtime uses native language, timezone and user agent.",
+                    "additionalProperties": false,
+                    "properties": {
+                      "locale": {
+                        "type": "string"
+                      },
+                      "timezone": {
+                        "type": "string"
+                      },
+                      "userAgent": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "dataSaver": {
+                    "type": "boolean"
+                  },
+                  "timezonePolicy": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "native"
+                    ],
+                    "description": "Use fresh measured SOCKS exit timezone, or preserve native timezone; language and UA remain native."
+                  },
+                  "privacyMode": {
+                    "type": "string",
+                    "enum": [
+                      "auto",
+                      "on",
+                      "off"
+                    ],
+                    "description": "Privacy restrictions default on for every region and route; explicit off is preserved. Native consistent device identity. Change while closed."
+                  }
+                }
+              }
+            },
+            "required": [
+              "account"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.open"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "data_saver": {
+                "type": "boolean"
+              }
+            },
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.close"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.inspect"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "page.navigate"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "url": {
+                "type": "string"
+              },
+              "timeout_ms": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 120000
+              }
+            },
+            "required": [
+              "url"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "page.read"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max_chars": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 100000
+              }
+            },
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "page.click"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "selector": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "pointer",
+                  "dom"
+                ]
+              }
+            },
+            "required": [
+              "selector"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "page.fill"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "selector": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "selector",
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "page.press"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "selector": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string",
+                "enum": [
+                  "Enter",
+                  "Tab",
+                  "Escape",
+                  "Backspace",
+                  "ArrowUp",
+                  "ArrowDown",
+                  "ArrowLeft",
+                  "ArrowRight"
+                ]
+              }
+            },
+            "required": [
+              "selector",
+              "key"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "page.screenshot"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "resources.status"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "resources.set"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "enabled"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "privacy.status"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "network.status"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "network.start"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "network.stop"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "cookies.import"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "document": {},
+              "password": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "document"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "cookies.preview"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "document": {},
+              "password": {
+                "type": "string"
+              },
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "facebook",
+                  "instagram",
+                  "douyin",
+                  "tiktok",
+                  "xiaohongshu"
+                ]
+              }
+            },
+            "required": [
+              "document",
+              "platform"
+            ]
+          }
+        },
+        "required": [
+          "args"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "account.import"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "task_id",
+          "epoch",
+          "args"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "document": {},
+              "password": {
+                "type": "string"
+              },
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "facebook",
+                  "instagram",
+                  "douyin",
+                  "tiktok",
+                  "xiaohongshu"
+                ]
+              },
+              "name": {
+                "type": "string"
+              },
+              "nodeId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "document",
+              "platform"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "cookies.export"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "format": {
+                "type": "string",
+                "enum": [
+                  "encrypted",
+                  "json"
+                ]
+              },
+              "password": {
+                "type": "string"
+              }
+            },
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "recording.start"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "recording.stop"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "recording.capture"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operation": {
+            "const": "recording.status"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "account_id",
+          "binding_revision",
+          "task_id",
+          "epoch"
+        ],
+        "properties": {
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    }
+  ]
+}
