@@ -1,2 +1,3 @@
 24463d304d229f72fba3491914760edf031c49b444a8884bd1caa786e6651ccd  APIS-Patch-0.5.7-Local-Studio-Panel-r3.zip
 1d2eccd3d4c861737592c525661924440de76d5390d136744617ae6a4e557b8f  APIS-Patch-0.5.7-Dragon-Opening-v1.zip
+27c1f9b98257ff93ee817d72b099da5f022429a33090a58991fd1d3b22304abf  APIS-Patch-0.5.7-Studio-Performance-r1.zip

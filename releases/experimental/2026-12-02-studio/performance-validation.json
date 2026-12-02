@@ -1,0 +1,33 @@
+{
+  "status": "targeted_fix_installed_user_confirmation_pending",
+  "layout_cache_checks": 9,
+  "viewport_checks": 5,
+  "ownership_guards": 9,
+  "isolated_native_view_checks": 23,
+  "compiled_frontend_backend_checks": 5,
+  "desktop_capture": "unavailable_invalid_handle; explicitly skipped in native fixture",
+  "platform_calls": 0,
+  "benchmark": {
+    "method": "Count calls from actual mask source using instrumented native-window stand-ins; not FPS or live platform performance.",
+    "iterations": 1000,
+    "before": {
+      "constructed": 1,
+      "bounds": 1000,
+      "shape": 1000,
+      "show": 1000,
+      "hide": 1000
+    },
+    "after": {
+      "constructed": 1,
+      "bounds": 1,
+      "shape": 1,
+      "show": 1,
+      "hide": 0
+    }
+  },
+  "single_idle_private_bytes_sample": {
+    "before": 474763264,
+    "after": 370569216
+  },
+  "general_performance_benchmark": false
+}

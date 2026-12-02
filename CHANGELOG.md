@@ -1,5 +1,15 @@
 # APIS release history / APIS 版本历史
 
+## 2026-12-02 — Studio performance r1
+
+Remove repeated native bezel hide/show/shape updates, cache unchanged webpage bounds and visibility, lazily create the bezel, and coalesce viewport layout IPC. Preserve Peila opening and the current visual design. Requires the exact studio r3 + opening v1 baseline and an idle restart; core version remains 0.5.7.
+
+The source counter comparison reduces 1,000 identical shape updates to one; this is not measured FPS. Local API and installed hashes are verified. Actual user-perceived scrolling improvement remains pending; full desktop composite capture was unavailable.
+
+中文：修正重复原生布局开销，保留样式与开场。源码调用计数降低不等于实际帧率达标，本机已装，流畅度待体验确认。
+
+[Patch, measured limits and validation / 补丁、证据与边界](releases/experimental/2026-12-02-studio/PERFORMANCE.md)
+
 ## 2026-12-02 — Experimental studio r3 and Peila opening v1
 
 - **Purpose:** reorganize the desktop into a collapsible 33/67 workspace, improve typography and introduce an original, skippable dragon-mascot opening.

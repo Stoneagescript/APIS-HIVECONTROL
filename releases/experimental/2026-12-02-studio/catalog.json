@@ -1,10 +1,11 @@
 {
   "scope": "Experimental UI snapshot; not a general 0.5.7 installer",
   "date": "2026-12-02",
-  "known_issue": "Maintainer reports less fluid page rendering; cause unmeasured; not fixed in these packages.",
+  "known_issue": "Rendering regression reported. Performance r1 removes verified redundant layout operations; actual scrolling smoothness remains unconfirmed.",
   "install_order": [
     "apis-057-readable-studio-panel-local-r3-20261202",
-    "apis-057-dragon-opening-local-v1-20261202"
+    "apis-057-dragon-opening-local-v1-20261202",
+    "apis-057-studio-layout-performance-local-r1-20261202"
   ],
   "artifacts": [
     {
@@ -34,6 +35,20 @@
       "signature_verified": true,
       "requires_exact_before_hashes": true,
       "status": "experimental_performance_regression_reported"
+    },
+    {
+      "name": "APIS-Patch-0.5.7-Studio-Performance-r1.zip",
+      "sha256": "27c1f9b98257ff93ee817d72b099da5f022429a33090a58991fd1d3b22304abf",
+      "bytes": 2186457,
+      "patch_id": "apis-057-studio-layout-performance-local-r1-20261202",
+      "mode": "restart",
+      "from_versions": [
+        "0.5.7"
+      ],
+      "to_version": "0.5.7",
+      "signature_verified": true,
+      "requires_exact_before_hashes": true,
+      "status": "targeted_performance_fix_user_confirmation_pending"
     }
   ]
 }

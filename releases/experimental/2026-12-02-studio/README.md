@@ -2,6 +2,10 @@
 
 **Experimental UI snapshot · 2026-12-02. Performance regression reported; not a general installer or a stability recommendation.**
 
+**Follow-up:** [Studio performance r1](PERFORMANCE.md) removes redundant native layout operations and defers bezel creation. It is installed locally; perceived smoothness remains pending confirmation.
+
+**后续修正：** [工作台性能 r1](PERFORMANCE.md) 已消除重复原生布局操作并延迟创建门板，本机已安装，实际流畅度仍待确认。
+
 ## English
 
 This update explores a more expressive desktop interface for agent-driven work. A collapsible tool workspace occupies approximately 33% of the available width, leaving the remaining area for the existing native Chromium webpage. It preserves the webpage's own zoom and restores its space when the tools collapse. Angular input plates, larger text and a black/crimson/ivory composition replace the earlier functional presentation. The webpage stays a native `WebContentsView`; it is not embedded in an iframe.
