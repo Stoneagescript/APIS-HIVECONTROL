@@ -1,29 +1,131 @@
-# APIS
+# APIS · HIVE Control
 
-APIS 是面向智能体的 Windows 浏览器与受控自动化接口。项目正在从现有本地安装整理为开源代码仓库。
+**Isolated environments for agent-driven browser work, from one computer to a coordinated fleet.**
 
-## 当前公开范围
+[English](#english) · [中文](#中文)
 
-首批包含 Python 客户端、Windows DPAPI 凭据辅助代码、接口 Schema 与架构文档。完整桌面程序、HIVE 服务、构建脚本及安装包仍在整理，尚不能从本仓库构建完整 APIS，也未发布可下载发行版。
+## English
 
-本次来源安装的 package.json 声明版本为 0.5.7；这不是 GitHub 首版发行承诺。运行历史与当前源码的行为需要逐项验收。
+### Why we are building APIS
 
-## 主要用途
+APIS began with an idea: browser automation should run in a persistent, independently managed environment, with explicit dependencies, account state, network settings, and control over who may act. An agent should be able to resume work without rebuilding its context or losing the evidence of an earlier action.
 
-- 单机：管理浏览器账号会话，向受授权调用方提供操作接口。
-- 分布式：在多台执行机本地运行 APIS，由经理端协调任务与回执。
-- HIVE：提供节点状态汇总、任务控制和集群结果审视；网关主动拉取链路属于已有实现，当前业务仍采用 SSH → 本机 APIS，不能将其写成已完成全量切换。
+Our direction is to make that environment manageable on a single Windows computer and extend the same principles across multiple execution machines through HIVE. Deterministic scripts handle repeatable work; agents can help investigate unfamiliar failures within the same authorization and task boundaries. This is a design direction, not a claim that autonomous recovery is fully implemented.
 
-## 文档
+### Design principles
 
-- [认证与请求流程](docs/authentication.md)
-- [分布式部署与 HIVE](docs/distributed-deployment.md)
-- [Python 客户端](sdk/python/README.md)
-- [贡献说明](CONTRIBUTING.md)
-- [安全反馈](SECURITY.md)
+- **Environment isolation first.** Keep application dependencies separate from the host environment, and browser account sessions separate from one another.
+- **Persistent context.** Preserve account sessions, task identity, and receipts so that closing a window or losing a connection does not erase what happened.
+- **Explicit authority.** Scope API access by caller, operation, account, and task. An agent receiving a task name does not automatically receive permission to publish.
+- **Evidence before retries.** A timeout can leave an action's outcome unknown. Reconcile the original request before repeating any side effect.
+- **Local execution, coordinated operation.** Execute browser work where the account environment lives; use the manager and HIVE to coordinate nodes, tasks, and results.
+- **Resource-aware operation.** Bound concurrency and admit work according to available resources. Fleet size is not a guarantee of simultaneous browser capacity.
+- **Updates that can be evaluated.** Use versioned changes, focused tests, staged deployment, and rollback records. Community feedback should help expose regressions before wider rollout.
 
-本仓库不包含账号、Cookie、代理凭据、访问令牌、签名私钥、私有任务数据库或真实部署配置。公开客户端需要连接用户自行部署并授权的 APIS 服务。
+### What “virtual environment” means here
 
-## 许可证
+There are two distinct layers in the existing implementation:
 
-开源许可证正在最终确认；首批整理阶段暂不声明 MIT 或其他许可。第三方依赖的许可证独立适用。正式开放复用前补齐 LICENSE 与第三方声明。
+| Layer | Purpose | Implementation and limits |
+|---|---|---|
+| Application runtime | Reduce dependency conflicts with the host and other installations | Each installation creates its own Python `environment/.venv`, uses its packaged runtime, clears inherited Python path settings, and checks the interpreter at startup. This is dependency isolation, not an OS security sandbox. |
+| Browser account environment | Preserve an account's own browsing context | Independent persistent Chromium sessions separate cookies, local storage, and cache, with per-account network configuration. Sessions can share the Chromium main process; they are not separate virtual machines. |
+
+The project does not claim a guest OS per account, complete machine isolation, or an undetectable browser identity. Isolation, network routing, platform identity, and authorization are separate concerns that require separate verification.
+
+### From a single machine to HIVE
+
+```mermaid
+flowchart LR
+  M[Manager / HIVE coordination] --> T[Authenticated transport]
+  T --> W[Execution machine]
+  W --> A[Local APIS API]
+  A --> E[Persistent account environments]
+  W -->|Task state and receipts| M
+```
+
+**APIS** is the local browser and controlled API layer. **Execution machines** keep their own runtime, account state, credentials, and task evidence. **HIVE / Queen** provides a place to aggregate node status, coordinate work, and inspect progress and receipts.
+
+The current operational workflow uses SSH → local APIS. An HTTPS gateway with worker-initiated polling also exists in the local implementation, but this repository does not yet deliver it as a complete, verified public deployment. Historical node diagnostics do not establish end-to-end platform workflow validation. See the [deployment and HIVE notes](docs/distributed-deployment.md) for scope.
+
+### Repository status
+
+**This is an initial public source publication, not yet a complete buildable distribution.**
+
+Available now:
+
+- Python client and Windows DPAPI credential helpers.
+- Agent command JSON Schema.
+- Authentication, deployment, contribution, and security notes.
+
+Still being prepared:
+
+- Complete desktop/browser and server source, with private historical task identifiers reviewed.
+- HIVE services, public configuration templates, and deployment tooling.
+- Dependency locks, reproducible builds, fresh-machine installation validation, and release artifacts.
+- A project license and third-party notices.
+
+The source installation declares version `0.5.7`; this is provenance, not a verified GitHub release. No installer or automatic update service is currently provided here. Runtime accounts, cookies, tokens, proxy credentials, signing keys, and private task databases are excluded.
+
+### Documentation and community
+
+Detailed linked documents are currently in Chinese; this homepage provides the English introduction.
+
+- [Authentication and request flow](docs/authentication.md)
+- [Distributed deployment and HIVE](docs/distributed-deployment.md)
+- [Python client usage](sdk/python/README.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security reporting](SECURITY.md)
+
+Use Issues for reproducible bugs, design questions, and documentation feedback. Remove credentials and account data from examples. Do not disclose exploitable security details in public issues; follow the security notes.
+
+**License:** not yet selected. Public visibility alone does not grant an open-source license. License terms and third-party notices will be added before the project is described as a fully licensed open-source distribution.
+
+---
+
+## 中文
+
+### 为什么开发 APIS
+
+APIS 最初的想法是：让浏览器自动化运行在一个能够长期保留、独立管理的环境中，依赖、账号状态、网络设置和操作权限都有明确归属。智能体接续任务时，应当能够恢复上下文，并查到此前操作留下的证据。
+
+我们希望把这个理念从单台 Windows 电脑扩展到多台执行机，通过 HIVE 协调工作。重复操作交给确定性脚本，未覆盖的故障由智能体在原授权和任务边界内协助分析。这是开发方向，不表示自主恢复已经全部实现。
+
+### 核心理念
+
+- **先隔离环境。** 应用依赖与宿主环境分开，不同账号的浏览器会话彼此独立。
+- **保留上下文。** 保存账号会话、任务身份与回执，关闭窗口或连接中断不会抹掉操作事实。
+- **权限明确。** API 权限限定调用方、操作、账号和任务，拿到任务名称不代表自动获得发布权限。
+- **先核对，再重试。** 超时可能意味着结果未知，产生外部影响的动作必须先核对原请求。
+- **本地执行，统一协调。** 浏览器操作留在账号环境所在机器，经理端与 HIVE 协调节点、任务和结果。
+- **按资源安排工作。** 并发有预算和准入条件，执行机数量不等于可同时运行的浏览器数量。
+- **更新可评估。** 通过版本记录、针对性测试、分批部署与回退记录，让社区反馈帮助发现回归问题。
+
+### 最初提出的“虚拟环境”
+
+现有实现包含两个层次：
+
+|层次|用途|实现与边界|
+|---|---|---|
+|应用运行环境|减少与系统及其他安装的依赖冲突|每份安装建立独立的 Python `environment/.venv`，使用随包运行环境，清理继承的 Python 路径设置，并在启动时检查解释器。这属于依赖隔离，不是操作系统安全沙箱。|
+|浏览器账号环境|保留各账号独立的浏览上下文|使用独立持久化 Chromium 会话，分开保存 Cookie、localStorage 和缓存，并配置账号网络。会话可共享 Chromium 主进程，不是每个账号一台虚拟机。|
+
+我们不宣称每个账号具有独立操作系统、完整机器隔离或无法识别的浏览器身份。环境隔离、网络出口、平台身份和操作授权需要分别核验。
+
+### 分布式部署和 HIVE 的用途
+
+APIS 负责本机浏览器与受控 API；执行机保留自己的运行环境、账号状态、凭据及任务证据；HIVE / Queen 用于汇总节点状态、协调任务、查看进度和回执。
+
+当前业务采用 **SSH → 本机 APIS**。本地已有 HTTPS 网关与 Worker 主动拉取实现，但尚未作为完整、经过公共部署验收的产品在本仓库交付。历史节点诊断不能代替平台业务链路验收，详见[分布式部署与 HIVE](docs/distributed-deployment.md)。
+
+### 当前公开进度
+
+**这是首批源码公开，尚不是完整可构建的发行版。**
+
+已公开 Python 客户端、Windows DPAPI 凭据辅助代码、接口 Schema，以及认证和部署等文档。完整桌面端与服务端源码、HIVE 服务、公共配置模板、构建脚本、依赖锁定、全新机器安装验收和安装包仍在整理，许可证和第三方声明也待补齐。
+
+来源安装声明版本为 `0.5.7`，不代表已完成 GitHub 正式发版。本仓库目前不提供安装包或自动更新服务；账号、Cookie、令牌、代理密码、签名私钥及私有任务数据库均不上传。
+
+欢迎通过 Issues 提交可复现问题、设计建议和文档反馈。示例请移除凭据和账号数据，安全漏洞按[安全反馈说明](SECURITY.md)处理。
+
+**许可证尚未确定。** 仓库公开不等于已经授予开源许可；补齐许可证与第三方声明后，再按正式开源发行版对外介绍。
