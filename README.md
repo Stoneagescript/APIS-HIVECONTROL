@@ -8,6 +8,8 @@ Designed for multi-platform browser workflows across **Douyin (抖音), Xiaohong
 
 ## English
 
+> This application is intended solely for learning and knowledge sharing. The developers assume no responsibility for any illegal activities conducted using this application.
+
 ### Why we are building APIS
 
 APIS began with an idea: browser automation should run in a persistent, independently managed environment, with explicit dependencies, account state, network settings, and control over who may act. An agent should be able to resume work without rebuilding its context or losing the evidence of an earlier action.
@@ -86,6 +88,8 @@ Use Issues for reproducible bugs, design questions, and documentation feedback. 
 ---
 
 ## 中文
+
+> 本应用仅用于学习交流；如有人使用本应用进行非法活动，开发者概不负责。
 
 面向**抖音、小红书、Facebook、Instagram 等多平台**的浏览器工作流，提供独立账号环境与受控自动化接口。各平台可用操作和验收范围以实际实现为准；当前公开仓库仍处于首批源码整理阶段。
 
