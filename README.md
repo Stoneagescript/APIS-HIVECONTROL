@@ -2,6 +2,8 @@
 
 **Isolated environments for agent-driven browser work, from one computer to a coordinated fleet.**
 
+Designed for multi-platform browser workflows across **Douyin (抖音), Xiaohongshu / RED (小红书), Facebook, Instagram, and more**. Supported operations and validation coverage vary by platform; the current public repository is an initial source publication.
+
 [English](#english) · [中文](#中文)
 
 ## English
@@ -84,6 +86,8 @@ Use Issues for reproducible bugs, design questions, and documentation feedback. 
 ---
 
 ## 中文
+
+面向**抖音、小红书、Facebook、Instagram 等多平台**的浏览器工作流，提供独立账号环境与受控自动化接口。各平台可用操作和验收范围以实际实现为准；当前公开仓库仍处于首批源码整理阶段。
 
 ### 为什么开发 APIS
 
