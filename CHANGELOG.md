@@ -1,5 +1,16 @@
 # APIS release history / APIS 版本历史
 
+## 2026-12-02 — Experimental studio r3 and Peila opening v1
+
+- **Purpose:** reorganize the desktop into a collapsible 33/67 workspace, improve typography and introduce an original, skippable dragon-mascot opening.
+- **Delivery:** two signed 0.5.7 patches with exact before-hash requirements. Studio r3 needs an idle restart for native layout integration; opening v1 follows r3 and uses the UI reload path. No core version bump or generic 0.5.7 installer is claimed.
+- **Known regression:** maintainer reports page rendering is less fluid than the earlier UI on this computer. Cause, frame-time impact and minimum hardware remain unmeasured; this snapshot does not claim a performance fix.
+- **Validation:** isolated layout/guard and compiled frontend/backend checks, keyboard/click skip, reduced motion, reload suppression, package signatures/hashes and apply/repeat/rollback rehearsals passed. These do not establish fleet or platform performance validation.
+
+中文：本轮目的为整合工作台、改善字号及加入佩拉开场。先装 r3 后装开场 v1，均须匹配精确原文件哈希。用户反馈本机比旧界面卡，根因与性能优化仍待处理；不将功能测试通过写成性能达标。账号、Cookie、代理、授权和原任务账本不随补丁覆盖。
+
+[Full changes, patch downloads and compatibility / 完整说明与补丁](releases/experimental/2026-12-02-studio) · [Source and preview / 源码与预览](ui/dragon-opening)
+
 ## English
 
 **APIS 0.4.3 was already a standalone application. HIVE was an early coordination concept at that stage, not a requirement for running APIS.** This baseline is confirmed by the maintainer. Versions earlier than 0.4.3 are outside this publication.

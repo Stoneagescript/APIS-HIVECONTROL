@@ -1,0 +1,1 @@
+document.querySelector('#replay').onclick=()=>window.APISDragonIntro.play();

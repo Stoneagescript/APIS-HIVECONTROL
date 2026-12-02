@@ -56,6 +56,16 @@ The current operational workflow uses SSH → local APIS. An HTTPS gateway with 
 
 APIS **0.4.3 already ran independently**; HIVE was an early concept at that time. Read the [release history and fixes](CHANGELOG.md) for why each update was made, exact compatibility limits, and historical patch downloads through the latest reviewed versions. The latest observed local core is 0.5.7; its generic public upgrade path is not yet established.
 
+### Experimental studio and Peila opening — 2026-12-02
+
+The latest UI snapshot adds a collapsible 33% tool workspace, shaped native webpage bezel, larger text and the original dragon-woman mascot **Peila (佩拉)** in a skippable opening. **The maintainer reports less fluid page rendering on the tested computer; the cause is unmeasured and no performance fix is claimed.**
+
+[Changes, installation order and known issues](releases/experimental/2026-12-02-studio) · [Readable opening source and preview](ui/dragon-opening)
+
+![Peila opening in an isolated preview, without account data](ui/dragon-opening/opening-1280x720.png)
+
+These are two exact-baseline, signed **0.5.7 experimental patches**, not a general installer, a new core version or a fully buildable public distribution. The initial native-layout integration requires an idle restart; the subsequent opening patch supports the existing UI reload path.
+
 ### Repository status
 
 **This is an initial public source publication, not yet a complete buildable distribution.**
@@ -134,6 +144,12 @@ APIS 负责本机浏览器与受控 API；执行机保留自己的运行环境�
 ### 版本演进与更新目的
 
 **APIS 0.4.3已能独立运行，HIVE当时仍是早期理念。** [版本历史与修复说明](CHANGELOG.md)记录每次更新要解决的问题、适用基线、已公开补丁和待整理缺口。当前本机核心观察到0.5.7，通用公开升级链尚未确立，不把专用补丁当作全量更新。
+
+### 实验工作台与佩拉开场 · 2026-12-02
+
+新增可收起的约 33% 工具区、原生网页异形门板、放大字号及龙娘**佩拉**的可跳过开场。**本机已有页面流畅度下降反馈，根因未测量，本轮没有声称修复性能。** 这是两个匹配精确基线的 0.5.7 签名实验补丁，不是通用安装器或新的核心版本。
+
+[更新目的、安装顺序与已知问题](releases/experimental/2026-12-02-studio) · [开场源码与预览](ui/dragon-opening)
 
 ### 当前公开进度
 

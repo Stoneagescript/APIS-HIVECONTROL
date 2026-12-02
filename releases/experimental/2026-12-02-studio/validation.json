@@ -1,0 +1,28 @@
+{
+  "studio_layout_checks": 23,
+  "studio_guard_checks": 9,
+  "opening_interaction_checks": 10,
+  "production_opening_smoke_checks": 5,
+  "platform_calls_for_test": 0,
+  "signed_package_apply_repeat_rollback": "passed",
+  "performance": "regression reported, cause unmeasured, not fixed",
+  "opening_checks": [
+    "startup creates modal and blocks underlying keyboard focus",
+    "original dragon mascot loads under production-compatible CSP",
+    "automatic cleanup returns to workspace within 4.2 seconds",
+    "Escape skips and removes modal",
+    "UI reload does not replay opening in same app window session",
+    "explicit replay and Enter skip work",
+    "click anywhere skips and restores previous control focus",
+    "reduced motion removes animation and shortens opening",
+    "live account windows suppress automatic opening during UI hot reload",
+    "no frontend errors"
+  ],
+  "production_opening_checks": [
+    "existing compiled studio initializes with real backend",
+    "production CSP permits embedded original mascot and replay menu exists",
+    "production opening can be dismissed without shell reload",
+    "production shell hot reload does not replay startup",
+    "existing workspace IPC remains available"
+  ]
+}

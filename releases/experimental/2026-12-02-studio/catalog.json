@@ -1,0 +1,39 @@
+{
+  "scope": "Experimental UI snapshot; not a general 0.5.7 installer",
+  "date": "2026-12-02",
+  "known_issue": "Maintainer reports less fluid page rendering; cause unmeasured; not fixed in these packages.",
+  "install_order": [
+    "apis-057-readable-studio-panel-local-r3-20261202",
+    "apis-057-dragon-opening-local-v1-20261202"
+  ],
+  "artifacts": [
+    {
+      "name": "APIS-Patch-0.5.7-Local-Studio-Panel-r3.zip",
+      "sha256": "24463d304d229f72fba3491914760edf031c49b444a8884bd1caa786e6651ccd",
+      "bytes": 34427,
+      "patch_id": "apis-057-readable-studio-panel-local-r3-20261202",
+      "mode": "restart",
+      "from_versions": [
+        "0.5.7"
+      ],
+      "to_version": "0.5.7",
+      "signature_verified": true,
+      "requires_exact_before_hashes": true,
+      "status": "experimental_performance_regression_reported"
+    },
+    {
+      "name": "APIS-Patch-0.5.7-Dragon-Opening-v1.zip",
+      "sha256": "1d2eccd3d4c861737592c525661924440de76d5390d136744617ae6a4e557b8f",
+      "bytes": 2186572,
+      "patch_id": "apis-057-dragon-opening-local-v1-20261202",
+      "mode": "ui",
+      "from_versions": [
+        "0.5.7"
+      ],
+      "to_version": "0.5.7",
+      "signature_verified": true,
+      "requires_exact_before_hashes": true,
+      "status": "experimental_performance_regression_reported"
+    }
+  ]
+}
