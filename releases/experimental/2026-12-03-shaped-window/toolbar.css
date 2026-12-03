@@ -1,0 +1,11 @@
+body.apis-board .studio-tools{position:relative}
+body.apis-board .studio-direct-actions{grid-column:1/-1;grid-row:2;display:block;padding:10px 14px;background:#080a0b;border-bottom:2px solid #ee123e;flex-shrink:0;-webkit-app-region:no-drag}
+body.apis-board .studio-direct-actions button{font-size:14px;line-height:1.3;padding:7px 10px;white-space:normal;min-height:34px;border:1px solid #f3efe4;background:#f3efe4;color:#080a0b;box-shadow:2px 2px #ee123e;transform:none}
+body.apis-board .studio-direct-actions button:focus-visible{outline:3px solid #ee123e;outline-offset:3px}
+body.apis-board .studio-direct-actions #appMenu{background:#080a0b;color:#f3efe4}
+body.apis-board .studio-tools{grid-template-rows:149px auto minmax(0,1fr)}
+body.apis-board .studio-tabs{grid-row:3}
+body.apis-board .studio-toolbody{grid-row:3}
+body.apis-board .board-footer{padding-left:56px;padding-right:24px}
+
+body.apis-board .studio-direct-actions nav{display:flex;flex-wrap:wrap;gap:8px}
