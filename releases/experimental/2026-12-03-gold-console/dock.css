@@ -1,0 +1,33 @@
+html{background:#080a0b}
+body.apis-board.browser-dock-ready .top{height:64px;border-bottom:0}
+body.apis-board.browser-dock-ready #workspace{margin-top:64px;height:calc(100dvh - 94px)}
+body.apis-board.browser-dock-ready.browser-dock-open #workspace{height:calc(100dvh - 196px)}
+#browserDock{position:fixed;bottom:0;left:56px;right:32px;z-index:50;background:#080a0b;border-top:1px solid #ed1738;-webkit-app-region:no-drag}
+#browserDockToggle{display:block;margin:0 auto;min-height:30px;border:0;border-radius:0;background:#080a0b;color:#f3efe4;font-size:13px;padding:4px 24px;box-shadow:none;transform:none}
+#browserDockBody[hidden]{display:none!important}
+body.apis-board #browserDock .nav{height:64px;margin:0;padding:8px 10px;display:flex;gap:8px;background:#131516}
+#browserDock .nav #address{min-width:60px}
+#browserDock .activity-bar{height:38px;padding:8px 10px;margin:0}
+#browserDockToggle:focus-visible{outline:2px solid #ed1738;outline-offset:-2px}
+.window-resize-handle{position:fixed;z-index:100;-webkit-app-region:no-drag;touch-action:none}
+.resize-top{left:22px;right:20px;top:0;height:5px;cursor:ns-resize}
+.resize-bottom{left:60px;right:35px;bottom:0;height:5px;cursor:ns-resize}
+.resize-left{left:0;top:24px;bottom:55px;width:5px;cursor:ew-resize}
+.resize-right{right:0;top:20px;bottom:30px;width:5px;cursor:ew-resize}
+
+body.apis-board.browser-dock-ready .studio-tabs{min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;gap:14px;padding-top:18px;padding-bottom:18px;overscroll-behavior:contain;scrollbar-width:thin}
+
+/* Requested final placement: a single dark-gold console at bottom right. */
+body.apis-board.browser-dock-ready #workspace{height:calc(100dvh - 64px - var(--dock-height,40px));grid-template-rows:minmax(0,1fr)}
+body.apis-board.browser-dock-ready #workspace>.board-head,body.apis-board.browser-dock-ready #workspace>.board-footer{display:none!important}
+body.apis-board.browser-dock-ready #browserDock{left:auto;right:30px;bottom:6px;width:min(880px,calc(100vw - 92px));max-height:45vh;overflow:auto;background:rgba(10,12,14,.91);border:1px solid #b59556;color:#e8ca87;box-shadow:0 4px 18px #0005;scrollbar-width:thin}
+body.apis-board.browser-dock-ready #browserDock:has(#browserDockBody[hidden]){width:auto;min-width:118px;overflow:visible}
+body.apis-board.browser-dock-ready #browserDockToggle{color:#e8ca87;background:transparent;margin:0 0 0 auto;font-weight:800;min-height:32px}
+body.apis-board.browser-dock-ready #browserDock .nav{height:auto;min-height:60px;flex-wrap:wrap;background:transparent}
+body.apis-board.browser-dock-ready #browserDock #address{flex:1 1 240px;background:#090b0c9e;border:1px solid #b5955660;border-radius:0;color:#ead7ac}
+body.apis-board.browser-dock-ready #browserDock .nav>button{color:#e8ca87;background:#111316bd;border:1px solid #b5955660;transform:none;box-shadow:none;border-radius:0;font-size:13px}
+body.apis-board.browser-dock-ready #browserDock .activity-bar{background:transparent;color:#e8ca87;height:auto;min-height:32px;flex-wrap:wrap}
+#browserDock .dock-metrics{display:flex;flex-wrap:wrap;gap:8px;padding:6px 12px;border-bottom:1px solid #b5955630;font-size:12px;line-height:1.5}
+#browserDock #engineInfo,#browserDock #resources,#browserDock #routeBadge{margin:0;padding:3px;color:#e8ca87;background:transparent;border:0;max-width:100%}
+
+body.apis-board.browser-dock-ready.browser-dock-open #workspace{height:calc(100dvh - 64px - var(--dock-height,40px))}
