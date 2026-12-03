@@ -1,5 +1,17 @@
 # APIS release history / APIS 版本历史
 
+## 2026-12-03 — Contextual actions and studio refinements / 功能归位与界面修正
+
+- **[Contextual actions](releases/experimental/2026-12-03-dispersed-actions):** remove the standalone seven-button block below CREATE and move the original controls into Import, Accounts, Environment and Extensions. Reclaim creation space; preserve handlers. Fifteen compiled frontend/backend checks and an actual installed-window capture verified the result.
+- **[UI bootstrap recovery r2](releases/experimental/2026-12-03-ui-bootstrap-recovery):** wait briefly for the existing maintenance gate before studio initialization. The unfixed source failed an official maintenance reload; the fix passed two consecutive reloads. CSS is retained. The live initial refresh rejected and rolled back; r2 installed after a normal idle shutdown. That separate live refresh rejection remains undiagnosed.
+- **[Console containment](releases/experimental/2026-12-03-console-containment):** constrain the expanded/collapsed translucent console to the right browser pane. Reserve space only on the right, keeping left tool dimensions and click targets intact across three window sizes.
+- **[Gold console and frame fix](releases/experimental/2026-12-03-gold-console):** gather navigation, Cookie, status, resource and engine information into a default-collapsed bottom-right gold console; remove promotional row and OS thick frame, add bounded custom resize handles.
+- **[Shaped window and direct actions](releases/experimental/2026-12-03-shaped-window):** introduce cached asymmetric native window cuts and maximized/restore handling. Its intermediate standalone action block is superseded by the contextual-actions patch above.
+
+All retain core **0.5.7**, require exact source hashes and the official signed updater, and do not constitute a general installer or Worker rollout. The known perceived performance regression is not declared fully resolved.
+
+中文：本日更新依次解决窗口外形、原生白框、指标与导航收拢、控制台遮挡、维护锁导致界面退回旧样式，以及按钮区占位。最新版本把七个原入口分散到下方对应页面；保留黑红设计、佩拉开场和右侧半透明控制台。各包按精确文件基线匹配，不能只看同为 0.5.7 就强装；账号、Cookie、代理、授权与任务/未知提交数据保留。功能验收不等于性能问题已全面解决。
+
 ## 2026-12-02 — Studio performance r1
 
 Remove repeated native bezel hide/show/shape updates, cache unchanged webpage bounds and visibility, lazily create the bezel, and coalesce viewport layout IPC. Preserve Peila opening and the current visual design. Requires the exact studio r3 + opening v1 baseline and an idle restart; core version remains 0.5.7.
