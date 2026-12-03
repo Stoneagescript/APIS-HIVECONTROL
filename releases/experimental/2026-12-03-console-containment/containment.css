@@ -1,0 +1,6 @@
+/* Only the right browser area reserves console space; left tools remain full height. */
+body.apis-board.browser-dock-ready.console-contained #workspace,
+body.apis-board.browser-dock-ready.browser-dock-open.console-contained #workspace{height:calc(100dvh - 72px)}
+body.apis-board.browser-dock-ready.console-contained .studio-browser{padding-bottom:var(--dock-height,42px);box-sizing:border-box}
+body.apis-board.browser-dock-ready.console-contained #browserDock{right:var(--console-right,30px);width:min(880px,var(--console-width,0px));max-width:var(--console-width,0px);min-width:0;background:rgba(10,12,14,.76);border-color:#b5955680}
+body.apis-board.browser-dock-ready.console-contained #browserDock:has(#browserDockBody[hidden]){width:118px;min-width:0;background:rgba(10,12,14,.76)}

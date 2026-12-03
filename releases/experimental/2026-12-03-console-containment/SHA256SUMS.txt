@@ -1,0 +1,1 @@
+0bc63c9cf4fd5fc30d3454723da7ee4a6ece9abe34d5762ec4dbba1e370924f8  APIS-Patch-0.5.7-Console-Containment-r1.zip
