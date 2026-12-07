@@ -91,6 +91,7 @@ The source installation declares version `0.5.7`; this is provenance, not a veri
 Detailed linked documents are currently in Chinese; this homepage provides the English introduction.
 
 - [Authentication and request flow](docs/authentication.md)
+- [Workstation architecture dashboard](docs/workstation-dashboard/README.md)
 - [Distributed deployment and HIVE](docs/distributed-deployment.md)
 - [Python client usage](sdk/python/README.md)
 - [Contributing](CONTRIBUTING.md)
@@ -158,6 +159,8 @@ APIS 负责本机浏览器与受控 API；执行机保留自己的运行环境�
 已公开 Python 客户端、Windows DPAPI 凭据辅助代码、接口 Schema、已审查历史补丁及其校验和，以及每次更新目的、认证和部署等文档。完整桌面端与服务端源码、HIVE 服务、公共配置模板、构建脚本、依赖锁定、全新机器安装验收和安装包仍在整理，许可证和第三方声明也待补齐。
 
 来源安装声明版本为 `0.5.7`，不代表已完成 GitHub 正式发版。本仓库目前不提供安装包或自动更新服务；账号、Cookie、令牌、代理密码、签名私钥及私有任务数据库均不上传。
+
+[Workstation 架构看板](docs/workstation-dashboard/README.md)介绍随包 Python、抖音和 Facebook 的工作包。
 
 欢迎通过 Issues 提交可复现问题、设计建议和文档反馈。示例请移除凭据和账号数据，安全漏洞按[安全反馈说明](SECURITY.md)处理。
 

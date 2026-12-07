@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Workstation architecture, bundled APIS Python runtime, and Douyin and Facebook capability directories.">
+<title>Workstation 架构看板</title>
+<style>
+  :root{color-scheme:light;--bg:#e3eaf0;--paper:#f9fbfc;--ink:#142e44;--muted:#4b6376;--line:#d5e1e9;--navy:#112e47;--sky:#dcecf7;--teal:#075e57;--mint:#e0f2eb;--amber:#844721;--sand:#faece0;--white:#fff;font:14px/1.55 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+  *{box-sizing:border-box}body{margin:0;padding:16px;min-height:100vh;display:grid;place-items:center}h1,h2,h3,p{margin:0}button,input,summary{font:inherit;color:inherit}button,summary{cursor:pointer}a{color:#125985;text-underline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #1576a6;outline-offset:3px}code{font:12px/1.5 Consolas,"Microsoft YaHei UI",monospace;overflow-wrap:anywhere}button{border-radius:6px;border:1px solid var(--line);background:var(--white);padding:6px 11px}button:hover{border-color:#8aafc6}button[aria-pressed=true]{background:var(--sky);border-color:#96afc3;color:#123f60;font-weight:700}[hidden]{display:none!important}
+  .board{width:min(1500px,100%);aspect-ratio:16/9;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--paper);border:1px solid #a7bece;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px #153e591c}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 25px;background:var(--navy);color:white}.head h1{font-size:clamp(26px,3.5vw,44px);line-height:1.12;letter-spacing:-.045em}.head p{color:#cce0ed;font-size:13px;margin-top:6px}.language{display:flex;gap:5px}.language button{background:#193d57;border-color:#456880;color:white;font-size:12px}.language button[aria-pressed=true]{background:#dfedf7;color:#15354e;border-color:#dfedf7}
+  .nav{display:flex;gap:5px;padding:9px 24px;border-bottom:1px solid var(--line);background:#edf3f7}.nav button{font-size:13px;padding:5px 14px}.view{min-width:0;min-height:0;overflow:auto}.overview{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);min-height:100%}.architecture,.runtime{padding:20px 23px}.runtime{background:#edf5f7;border-left:1px solid var(--line)}
+  .section-title{font-size:23px;line-height:1.2;letter-spacing:-.03em}.intro{margin:7px 0 13px;color:var(--muted);font-size:13px;max-width:62ch}.flow{list-style:none;padding:0;margin:15px 0 16px;display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}.flow li{position:relative;padding:11px 12px;background:var(--white);border:1px solid var(--line);border-left:4px solid #82a9c1;border-radius:4px;min-width:0}.flow li:nth-child(3){border-left-color:#3a9b88}.flow li:nth-child(4){border-left-color:#d5966d}.flow h3{font-size:14px;line-height:1.35}.flow p{color:var(--muted);font-size:12px;margin-top:4px}.return{padding:8px 11px;background:#eaf1f6;border-radius:4px;color:#284b63;font-size:12px}.dataset{margin-top:13px;font-size:12px;color:var(--muted)}.dataset b{color:var(--ink)}
+  .venv-chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;color:var(--teal)}.venv-chain code{border:1px solid #bdd9d6;background:var(--white);padding:5px 7px;border-radius:4px}.benefits{display:grid;gap:7px}.benefit{padding:7px 9px;border-left:3px solid #7cb1a9;background:#f9fcfc}.benefit h3{font-size:13px}.benefit p,.limit{font-size:12px;color:var(--muted)}.limit{margin-top:9px}
+  .support{grid-column:1/-1;padding:12px 23px 16px;border-top:1px solid var(--line)}.support h2{font-size:15px;margin-bottom:8px}.support-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.support-grid div{padding:6px 9px;background:#eaf1f6;border-radius:4px;font-size:12px;color:var(--muted)}.support-grid h3{color:var(--ink);font-size:12px}.support-grid p{margin-top:3px}
+  .catalogue{display:grid;grid-template-columns:minmax(170px,19%) minmax(0,1fr) minmax(244px,28%);min-height:100%}.tree,.results,.detail{min-width:0;padding:15px}.tree{background:#edf3f7;border-right:1px solid var(--line)}.tree h2,.detail h2{font-size:15px;margin-bottom:10px}.tree-root{margin-bottom:8px;font-weight:700}.tree details{border-left:1px solid #aac4d4;padding-left:9px;margin:4px 0;font-size:12px}.tree summary{font-weight:650;overflow-wrap:anywhere;padding:4px 0}.tree ul{padding-left:14px;margin:1px 0 7px}.tree li{padding:3px 0;overflow-wrap:anywhere}.tree small{display:block;color:var(--muted);margin-top:8px}.tree button{padding:3px 5px;text-align:left;border:none;background:transparent;overflow-wrap:anywhere;font-size:12px}.tree button:hover{text-decoration:underline}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.toolbar h2{font-size:17px;line-height:1.25}.toolbar input{font-size:12px;min-width:0;width:min(42%,195px);border:1px solid #b6cbd9;border-radius:6px;background:#fff;padding:5px 8px}.catalogue-note{color:var(--muted);font-size:12px;margin:5px 0 9px}.registry{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.registry th{text-align:left;background:#eaf0f5;color:var(--muted);font-size:11px;padding:5px}.registry td{vertical-align:middle;border-bottom:1px solid #e0e9ef;padding:4px 5px}.registry th:first-child{width:32%}.registry th:last-child{width:72px}.registry tr:has(button[aria-current=true]),.registry tbody tr:hover{background:#e8f2fa}.registry button{background:transparent;border:none;text-align:left;padding:2px 0;font-weight:700;font-size:12px}.registry td code{font-size:11px}.badge{display:inline-block;font-size:10px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap}.script{color:var(--teal);background:var(--mint)}.planned{color:var(--amber);background:var(--sand)}.guide{color:#244b6b;background:var(--sky)}
+  .detail{border-left:1px solid var(--line);background:#edf5f7}.detail h3{font-size:21px;line-height:1.25;margin-bottom:6px;letter-spacing:-.02em;overflow-wrap:anywhere}.detail p{font-size:12px;color:var(--muted);margin:6px 0}.detail dl{margin:9px 0;font-size:12px}.detail dt{margin-top:7px;color:var(--muted);font-weight:700}.detail dd{margin:1px 0 0;overflow-wrap:anywhere}.detail summary{font-size:12px;font-weight:700}.detail ul{padding-left:16px;margin:5px 0}.detail li{font-size:12px;margin:4px 0}.detail small{color:var(--muted);display:block;margin-bottom:8px}
+  footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 18px;color:var(--muted);border-top:1px solid var(--line);font-size:11px}footer nav{display:flex;gap:12px;flex-wrap:wrap}.empty{font-size:13px;color:var(--muted);padding:12px 5px}
+  @media(min-width:1121px){.catalogue{height:100%;min-height:0}.tree,.results,.detail{overflow:auto}.overview{align-content:start}}
+  @media(max-width:1120px){body{padding:9px;display:block}.board{aspect-ratio:auto}.catalogue{grid-template-columns:minmax(135px,20%) minmax(0,1fr)}.detail{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+  @media(max-width:680px){body{padding:0}.board{border-radius:0}.head{padding:15px}.head h1{font-size:29px}.head p{font-size:11px}.nav{padding:7px 10px}.nav button{padding:4px 8px}.overview,.catalogue{display:block}.runtime,.detail,.tree{border-left:0;border-right:0;border-top:1px solid var(--line)}.architecture,.runtime{padding:15px}.tree{padding:10px 15px}.tree details{display:inline-block;vertical-align:top;margin-right:8px}.results,.detail{padding:12px 9px}.registry th:last-child{width:61px}.registry th:first-child{width:29%}.registry td code{font-size:10px}}
+  @media(max-width:540px){.support{padding:12px 15px}.support-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<article class="board" aria-labelledby="page-title">
+  <header class="head"><div><h1 id="page-title"></h1><p id="subtitle"></p></div><div class="language" aria-label="Language"><button type="button" data-lang="zh">中文</button><button type="button" data-lang="en">EN</button></div></header>
+  <nav class="nav" id="navigation" aria-label="Dashboard views"><button type="button" data-view="overview"></button><button type="button" data-view="douyin"></button><button type="button" data-view="facebook"></button></nav>
+  <main id="view" class="view"></main>
+  <footer><p id="scope"></p><nav aria-label="Repository documentation"><a id="deploy" href="https://github.com/Stoneagescript/APIS-HIVECONTROL/blob/main/docs/distributed-deployment.md"></a><a id="client" href="https://github.com/Stoneagescript/APIS-HIVECONTROL/blob/main/sdk/python/README.md"></a><a href="https://github.com/Stoneagescript/APIS-HIVECONTROL">GitHub</a></nav></footer>
+</article>
+<script>
+  // Public catalogue. Paths are relative to their respective platform packages.
+  const L = (zh,en) => ({zh,en});
+  const feature = (id, label, path, type, note, skill = '') => ({id,label,path,type,note,skill});
+  const dy = [
+    feature('task_split',L('任务分解与派发','Task breakdown and dispatch'),'Skills/任务分解/SKILL.md','guide',L('从排期、账号和授权编排原任务 JSON。','Compile the authorized schedule and account bindings into a task JSON.')),
+    feature('authorization',L('账号与权限查询','Account and access checks'),'Scripts/authorization/run.py','script',L('读取 APIS 状态、操作能力和账号。','Read APIS status, available operations and account metadata.'),'Skills/登录授权/SKILL.md'),
+    feature('publish',L('发布与原生预约','Publishing and scheduling'),'Scripts/publish/run.py','script',L('从原 SQL、执行机素材和业务台账读取参数。即时和预约分别验收，未知提交先查原回执。','Use the source SQL schedule, local media and original journal. Verify immediate and scheduled submissions separately. Reconcile uncertain outcomes.'),'Skills/发布/SKILL.md'),
+    feature('daily_audit',L('发布批次审计','Publication batch audit'),'Scripts/publish/daily-publish-audit.py','script',L('用原 SQL 冻结计划，按作品、账号和提交回执收尾。','Freeze the plan from the source SQL and close out by work, account and receipt.'),'Skills/发布/SKILL.md'),
+    feature('reconcile',L('结果核验与对账','Result verification'),'Scripts/reconcile/run.py','script',L('核对原请求、作品和可见状态，保留未确认结果。','Reconcile the original request, work and visible status.'),'Skills/结果核验/SKILL.md'),
+    feature('collect_metrics',L('作品指标采集','Post metrics collection'),'Scripts/reconcile/collect-metrics.py','script',L('用采集计划匹配账号、作品和实际发布时间。缺测保留为空。','Match accounts, works and actual publication times from the collection plan. Keep missing readings empty.'),'Skills/结果核验/SKILL.md'),
+    feature('export_metrics',L('报表与 RDS 导出','Reports and RDS export'),'Scripts/reconcile/export-metrics.py','script',L('从原观测生成本地报表。获得授权后才写 RDS 并读回。','Generate a local report from observations. RDS upload and readback require authorization.'),'Skills/结果核验/SKILL.md'),
+    feature('comment',L('指定作品评论','Comment on a specified post'),'Scripts/comment/run.py','script',L('目标与正文来自任务，确认页面后提交并读回。','Use the task-specified target and text, then check the page and read back the outcome.'),'Skills/评论/SKILL.md'),
+    feature('like',L('指定作品点赞','Like a specified post'),'Scripts/like/run.py','script',L('操作前后分别核对目标作品及点赞状态。','Check the target and like state before and after the action.'),'Skills/点赞/SKILL.md'),
+    feature('profile',L('账号装修','Profile editing'),'Skills/装修/SKILL.md','guide',L('由已授权的 APIS 页面操作组合完成，字段按原任务。','Compose authorized APIS page operations using task-specific profile fields.')),
+    feature('onboarding',L('首次检查','First-run diagnostics'),'Scripts/onboarding/run.py','script',L('用本任务的诊断准入文件做只读检查。','Use a task-scoped admission record for read-only diagnostics.'),'Skills/首次检查/SKILL.md'),
+    feature('recovery',L('故障排查','Recovery checks'),'Scripts/recovery/run.py','script',L('读取原请求和页面证据，沿原任务交接。','Read the original request and page evidence before handing off.'),'Skills/故障处理/SKILL.md')
+  ];
+  const fb = [
+    feature('account_asset_pull',L('资产中心取号','Account inventory lookup'),'Capabilities/account_asset_pull/capability.json','planned',L('预期从已授权的资产源获取账户引用，安全入口和字段映射待验收。','Expected to resolve the assigned account from an authorized inventory. Endpoint and field mapping await verification.')),
+    feature('login',L('Facebook 登录','Facebook sign-in'),'Capabilities/login/capability.json','planned',L('独立登录与身份回读入口仍待验收，沿用目标机的原任务绑定。','Standalone sign-in and identity readback await verification. Reuse the original target binding.')),
+    feature('authorization',L('账号与权限查询','Account and access checks'),'Scripts/authorization/run.py','script',L('可定位只读兼容脚本，业务状态按注册与授权确认。','A read-only compatibility path exists. Check activation and task authorization.'),'Skills/登录授权/SKILL.md'),
+    feature('schedule_intake',L('飞书排期接收','Feishu schedule intake'),'Capabilities/schedule_intake/capability.json','planned',L('人手动交付当天确认的排期。独立版本校验入口待验收。','An operator hands off the approved schedule. Standalone version checking awaits verification.')),
+    feature('content_prepare',L('内容准备','Content preparation'),'Capabilities/content_prepare/capability.json','planned',L('从排期、素材与文案来源构建发布输入，统一合同待验收。','Build publishing inputs from the approved schedule and media. The common contract awaits verification.')),
+    feature('publish',L('发帖与预约','Post and schedule'),'Scripts/publish/run.py','script',L('已有兼容脚本。单步目录试点已做离线校验，历史发布回执来自其原任务链路。','Compatibility scripts exist. The new layout and stage inputs were checked offline. Historical receipts belong to their original task routes.'),'Skills/发布/SKILL.md'),
+    feature('reconcile',L('结果核验','Result verification'),'Scripts/reconcile/run.py','script',L('只读检查原请求、原作品和平台状态。','Inspect the original request, work and platform state.'),'Skills/结果核验/SKILL.md'),
+    feature('group_search',L('群组筛选','Group discovery'),'Capabilities/group_search/capability.json','planned',L('候选与活跃度来自任务条件和页面证据，通用脚本入口待验收。','Group activity evidence comes from the page and task criteria. A common entry point awaits verification.')),
+    feature('group_join',L('申请入群','Group membership request'),'Capabilities/group_join/capability.json','planned',L('区分待审核、需问卷和已加入，独立入口待验收。','Track pending, questionnaire-required and joined outcomes. The standalone entry awaits verification.')),
+    feature('group_questionnaire',L('入群问卷','Group questionnaire'),'Capabilities/group_questionnaire/capability.json','planned',L('由原申请和页面实际问题提供输入，只在任务允许时办理。','Use the original application and actual questions. Proceed only within the task scope.')),
+    feature('audience_screen',L('目标人群筛选','Audience research'),'Capabilities/audience_screen/capability.json','planned',L('只读筛选标准与证据结构待定义和验收。','Read-only selection criteria and evidence structure await definition and validation.')),
+    feature('comment',L('指定作品评论','Comment on a specified post'),'Scripts/comment/run.py','script',L('兼容脚本共享批次执行器，按任务核对目标与回执。','The compatibility script uses the shared batch runner and checks the target and receipt.'),'Skills/评论/SKILL.md'),
+    feature('like',L('指定作品点赞','Like a specified post'),'Scripts/like/run.py','script',L('沿已授权目标读取并核对状态。','Read and verify the state of the authorized target.'),'Skills/点赞/SKILL.md'),
+    feature('onboarding',L('首次检查','First-run diagnostics'),'Scripts/onboarding/run.py','script',L('按当次诊断准入读取状态与能力。','Read status and capabilities with task-scoped diagnostic admission.'),'Skills/首次检查/SKILL.md'),
+    feature('recovery',L('故障排查','Recovery checks'),'Scripts/recovery/run.py','script',L('只读核对原请求、账号和页面。','Read back the original request, account and page.'),'Skills/故障处理/SKILL.md')
+  ];
+  const platforms = {
+    douyin:{title:L('抖音功能目录','Douyin capability directory'),root:L('抖音工作包','Douyin work package'),items:dy,stages:['upload / upload-video.py','title / input-title.py','caption / input-body.py','topics / add-topics.py','tags / add-label.py','ai-label / set-ai-label.py','cover / set-cover.py','schedule / set-schedule.py','submit / online_submit.py','schedule-submit / online_submit.py','reconcile / online_submit.py'],note:L('8 项能力登记，另有 4 项配套流程。候选登记和已经核实的任务回执分别看。','Eight registry entries and four supporting workflows. Registry status and individual task receipts are separate checks.')},
+    facebook:{title:L('Facebook 功能目录','Facebook capability directory'),root:L('Facebook 工作包','Facebook work package'),items:fb,stages:['upload / upload.py','title / title.py','topics / topics.py','tags / tags.py','ai-label / ai_label.py','schedule / schedule.py','submit / submit.py','schedule-submit / schedule_submit.py','reconcile / run.py'],note:L('15 项目录登记。7 项可定位到兼容脚本，8 项仍在规划或验收。','Fifteen directory entries. Seven resolve to compatibility scripts and eight are planned or awaiting verification.')}
+  };
+  const labels = {
+    overview:L('架构总览','Architecture'),douyin:L('抖音目录','Douyin'),facebook:L('Facebook 目录','Facebook'),
+    title:L('Workstation 架构看板','Workstation architecture'),sub:L('任务编排 · 平台工作包 · APIS 随包运行时','Task coordination · platform work packages · bundled APIS runtime'),
+    scope:L('公开文档快照 · 2026-12-07 · 能力状态按版本与任务分别核验','Public documentation snapshot · 2026-12-07 · Availability varies by build and task'),
+    deploy:L('分布式部署','Distributed deployment'),client:L('Python 客户端','Python client'),
+    work:L('工作如何流转','How work flows'),runtime:L('随包 Python 环境','Bundled Python runtime'),
+    tree:L('目录索引','Directory index'),details:L('功能详情','Capability details'),search:L('搜索功能或路径','Search capabilities or paths'),
+    capability:L('功能','Capability'),path:L('相对位置','Relative location'),state:L('入口','Entry'),skill:L('操作说明','Skill'),
+    empty:L('未找到匹配功能。','No matching capability.'),stage:L('发布单步脚本','Publishing stage scripts'),
+    script:L('脚本','Script'),guide:L('说明','Guide'),planned:L('待验收','Planned')
+  };
+  const flow = [
+    [L('运营输入','Operator inputs'),L('确认排期、账号范围、素材与提交权限。Facebook 的飞书排期由人确认和交付。','Approve the schedule, account scope, media and submission. Facebook’s Feishu handoff is manual.')],
+    [L('协调 Agent','Coordinating agent'),L('将任务拆到已登记的执行机和能力，保留原任务身份。现行业务通过 SSH 调用本机 APIS。','Map work to the registered worker and capability. Keep the original task identity. The operating route is SSH to local APIS.')],
+    [L('平台工作包','Platform work package'),L('Skill 说明什么时候用，Python 校验参数、安排步骤、记录回执和防重。','Skills describe when to use a capability. Python validates inputs, runs stages and journals receipts for deduplication.')],
+    [L('APIS 浏览器执行','APIS browser execution'),L('本机 API 在已授权会话内处理页面读取、填表、上传与单次提交。','The local API handles page reads, form inputs, uploads and one-time submission within an authorized session.')]
+  ];
+  const benefits = [
+    [L('目标机少一步安装','Fewer setup steps on the target'),L('安装包内置 Python。启动器以 --without-pip 在安装目录生成虚拟环境。','The package ships Python. The launcher creates a local environment with --without-pip.')],
+    [L('版本路径可预期','Predictable interpreter selection'),L('启动时清理继承的 Python 路径，并将本安装的虚拟环境放在子进程 PATH 前面。','Startup clears inherited Python path settings and places the installation’s environment first on the child-process PATH.')],
+    [L('启动先验收','Startup checks before use'),L('校验解释器身份，并验证 TLS、SQLite 与 ctypes 所需模块可以加载。失败就停在启动检查。','Validate interpreter identity and availability of TLS, SQLite and ctypes modules. Startup stops if the check fails.')],
+    [L('插件依赖可分开','Separate plugin dependencies'),L('Python 插件用自己的虚拟环境。素材质检所需 Pillow 和 FFmpeg 则由对应工具环境提供。','Python plugins have separate environments. Media QA dependencies such as Pillow and the FFmpeg executable belong to their own toolchain.')]
+  ];
+  const supportEntries = [
+    [L('命令行入口','Command-line entry'),L('APIS-Agent.cmd 直接用安装内的 Python 启动 agent_bridge.py。','APIS-Agent.cmd launches agent_bridge.py with the installed interpreter.')],
+    [L('桌面辅助进程','Desktop helpers'),L('节点探测、实例守护与媒体暂存使用启动器设置的 Python 路径。','Node probes, instance checks and media staging use the launcher’s Python path.')],
+    [L('执行机业务脚本','Worker scripts'),L('发布、互动与采集入口使用该机登记的 Python 和 APIS 实例。','Publishing, interaction and collection use the worker’s registered Python and APIS instance.')]
+  ];
+  const directoryInfo = {
+    'Skills/':L('操作条件、步骤与验收说明','Usage, workflow and acceptance rules'),
+    'Scripts/':L('工作包业务脚本与公共执行器','Business scripts and the shared runner'),
+    'Capabilities/':L('Facebook 目录试点中的能力描述文件','Capability descriptors in the Facebook directory pilot'),
+    'Workflows/':L('Facebook 发布与群组流程依赖、角色分配','Facebook publishing, groups and role definitions'),
+    'extension/':L('浏览器桥版本与兼容材料','Browser bridge version and compatibility notes'),
+    'run_data/':L('执行输入、状态与按批次保存的回执','Task inputs, state and per-batch receipts')
+  };
+  let language = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+  let view = Object.hasOwn(platforms,location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  let selected = 'publish';
+  const T = entry => entry[language];
+  const tag = (name,contents,cls) => {const el=document.createElement(name);if(contents)el.textContent=contents;if(cls)el.className=cls;return el;};
+  function renderOverview() {
+    const overview=tag('div','','overview'), architecture=tag('section','','architecture'), runtime=tag('section','','runtime');
+    const steps=tag('ol','','flow');
+    for(const [title,detail] of flow){const item=tag('li');item.append(tag('h3',T(title)),tag('p',T(detail)));steps.append(item);}
+    architecture.append(tag('h2',T(labels.work),'section-title'),tag('p',T(L('业务规则放在 Workstation，浏览器和账号会话留在执行机。HIVE / Queen 用于协调和汇总，部署与启用范围以对应组件为准。','Workstation holds the business rules. Browsers and account sessions live on execution machines. HIVE / Queen coordinates and summarizes within each component’s deployment scope.')),'intro'),steps,
+      tag('p',T(L('回执回到原任务。网络超时先对账，发布、审核、公开和指标按实际证据分别记录。','Receipts return to the original task. After a timeout, reconcile first. Record submission, review, visibility and metrics from evidence.')),'return'),
+      tag('p',T(L('数据位置｜执行日志和防重在本机或原批次 SQLite，素材和会话各自存放。抖音指标有授权后的 RDS 导出。','Data locations | Local or per-batch SQLite holds execution records. Media and sessions have separate stores. Douyin supports authorized RDS metrics export.')),'dataset'));
+    const chain=tag('div','','venv-chain');
+    for(const [i,path] of ['runtime/python','environment/.venv','APIS-Agent.cmd'].entries()){
+      if(i)chain.append(tag('span','→'));chain.append(tag('code',path));
+    }
+    const checks=tag('div','','benefits');
+    for(const [title,detail] of benefits){const box=tag('section','','benefit');box.append(tag('h3',T(title)),tag('p',T(detail)));checks.append(box);}
+    runtime.append(tag('h2',T(labels.runtime),'section-title'),tag('p',T(L('在所核对的 Windows x64 APIS 0.5.7 安装中，随包 Python 为 3.12.10，应用虚拟环境没有第三方 Python 包。','The inspected Windows x64 APIS 0.5.7 installation bundled Python 3.12.10. Its application environment contained no third-party Python distributions.')),'intro'),chain,checks,
+      tag('p',T(L('隔离范围｜虚拟环境隔离 Python 依赖。多版本并行须按实际补丁核对实例标识、监听端口与数据根。','Isolation scope | The virtual environment isolates Python dependencies. Validate instance identity, listening port and data root for each side-by-side build.')),'limit'));
+    const support=tag('section','','support'), grid=tag('div','','support-grid');
+    for(const [title,description] of supportEntries){const block=tag('div');block.append(tag('h3',T(title)),tag('p',T(description)));grid.append(block);}
+    support.append(tag('h2',T(L('运行时支撑哪些入口','What the runtime supports'))),grid);
+    overview.append(architecture,runtime,support);return overview;
+  }
+  function renderCatalogue(platform) {
+    const catalogue=tag('div','','catalogue'),tree=tag('aside','','tree'),results=tag('section','','results'),detail=tag('aside','','detail');
+    tree.append(tag('h2',T(labels.tree)),tag('p',T(platform.root),'tree-root'));
+    const toolbar=tag('div','','toolbar'), search=tag('input');
+    search.type='search';search.placeholder=T(labels.search);search.setAttribute('aria-label',T(labels.search));
+    toolbar.append(tag('h2',T(platform.title)),search);
+    const table=tag('table','','registry'), row=table.createTHead().insertRow(),body=table.createTBody();
+    for(const key of ['capability','path','state']){const th=tag('th',T(labels[key]));th.scope='col';row.append(th);}
+    const empty=tag('p',T(labels.empty),'empty');empty.hidden=true;
+    results.append(toolbar,tag('p',T(platform.note),'catalogue-note'),table,empty);
+    const showDetail = item => {
+      selected=item.id;
+      for(const button of body.querySelectorAll('button')){
+        if(button.dataset.id===selected)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');
+      }
+      detail.replaceChildren(tag('h2',T(labels.details)),tag('h3',T(item.label)),tag('span',T(labels[item.type]),'badge '+item.type),tag('p',T(item.note)));
+      const dl=tag('dl');
+      for(const [label,path] of [[labels.path,item.path],[labels.skill,item.skill]]){
+        if(!path)continue;
+        const dd=tag('dd');dd.append(tag('code',path));dl.append(tag('dt',T(label)),dd);
+      }
+      detail.append(dl);
+      if(item.id==='publish'){
+        const stages=tag('details'), list=tag('ul');stages.append(tag('summary',T(labels.stage)+' · '+platform.stages.length));
+        for(const value of platform.stages){const li=tag('li');li.append(tag('code',value));list.append(li);}
+        stages.append(tag('small','Scripts/publish/'),list);detail.append(stages);
+      }
+    };
+    const draw = () => {
+      const word=search.value.trim().toLowerCase();
+      const matching=platform.items.filter(item=>[item.id,item.path,item.skill,item.label.zh,item.label.en].some(value=>value.toLowerCase().includes(word)));
+      body.replaceChildren();empty.hidden=matching.length!==0;
+      for(const item of matching){
+        const tr=body.insertRow(),button=tag('button',T(item.label));button.type='button';button.dataset.id=item.id;
+        button.addEventListener('click',()=>showDetail(item));
+        tr.insertCell().append(button);tr.insertCell().append(tag('code',item.path));tr.insertCell().append(tag('span',T(labels[item.type]),'badge '+item.type));
+      }
+      if(matching.length)showDetail(matching.find(item=>item.id===selected)||matching[0]);
+      else detail.replaceChildren(tag('h2',T(labels.details)),tag('p',T(labels.empty)));
+    };
+    for(const [folder,description] of Object.entries(directoryInfo)){
+      if(platform===platforms.douyin && ['Capabilities/','Workflows/'].includes(folder))continue;
+      const group=tag('details'), list=tag('ul');group.append(tag('summary',folder),tag('small',T(description)));
+      const inFolder=platform.items.filter(item=>item.path.startsWith(folder)||item.skill.startsWith(folder));
+      for(const item of inFolder){
+        const li=tag('li'), button=tag('button',T(item.label));button.type='button';
+        button.addEventListener('click',()=>{search.value='';selected=item.id;draw();});li.append(button);list.append(li);
+      }
+      if(inFolder.length)group.append(list);tree.append(group);
+    }
+    search.addEventListener('input',draw);draw();catalogue.append(tree,results,detail);return catalogue;
+  }
+  function render() {
+    document.documentElement.lang=language==='zh'?'zh-CN':'en';document.title=T(labels.title);
+    for(const [id,key] of [['page-title','title'],['subtitle','sub'],['scope','scope'],['deploy','deploy'],['client','client']])document.getElementById(id).textContent=T(labels[key]);
+    for(const button of document.querySelectorAll('[data-view]')){button.textContent=T(labels[button.dataset.view]);button.setAttribute('aria-pressed',String(view===button.dataset.view));}
+    for(const button of document.querySelectorAll('[data-lang]'))button.setAttribute('aria-pressed',String(language===button.dataset.lang));
+    const content=document.querySelector('#view');content.replaceChildren(view==='overview'?renderOverview():renderCatalogue(platforms[view]));content.scrollTop=0;
+  }
+  for(const button of document.querySelectorAll('[data-view]'))button.addEventListener('click',()=>{if(button.dataset.view!==view)location.hash=button.dataset.view;});
+  for(const button of document.querySelectorAll('[data-lang]'))button.addEventListener('click',()=>{language=button.dataset.lang;render();});
+  addEventListener('hashchange',()=>{view=Object.hasOwn(platforms,location.hash.slice(1))?location.hash.slice(1):'overview';selected='publish';render();});
+  render();
+</script>
+</body>
+</html>
