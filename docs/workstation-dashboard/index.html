@@ -55,7 +55,7 @@
     feature('authorization',L('账号与权限查询','Account and access checks'),'Scripts/authorization/run.py','script',L('可定位只读兼容脚本，业务状态按注册与授权确认。','A read-only compatibility path exists. Check activation and task authorization.'),'Skills/登录授权/SKILL.md'),
     feature('schedule_intake',L('飞书排期接收','Feishu schedule intake'),'Capabilities/schedule_intake/capability.json','planned',L('人手动交付当天确认的排期。独立版本校验入口待验收。','An operator hands off the approved schedule. Standalone version checking awaits verification.')),
     feature('content_prepare',L('内容准备','Content preparation'),'Capabilities/content_prepare/capability.json','planned',L('从排期、素材与文案来源构建发布输入，统一合同待验收。','Build publishing inputs from the approved schedule and media. The common contract awaits verification.')),
-    feature('publish',L('发帖与预约','Post and schedule'),'Scripts/publish/run.py','script',L('已有兼容脚本。单步目录试点已做离线校验，历史发布回执来自其原任务链路。','Compatibility scripts exist. The new layout and stage inputs were checked offline. Historical receipts belong to their original task routes.'),'Skills/发布/SKILL.md'),
+    feature('publish',L('发帖与预约 · Facebook MCP 待上线','Post and schedule · Facebook MCP pending rollout'),'Scripts/publish/run.py','script',L('2026-12-09 实站草稿验收：经 MCP 附加原视频，填入并回读标题、文案和话题，停在发布前设置页。平台上传处理、可播放预览及正式业务启用仍待验收。本轮未提交发布或预约。','Live draft check on 2026-12-09: MCP attached the original video and filled and verified the title, description, and hashtags. The test stopped at the pre-publish settings. Platform-side upload processing, playable preview, and production activation remain pending. No post or schedule was submitted.'),'Skills/发布/SKILL.md'),
     feature('reconcile',L('结果核验','Result verification'),'Scripts/reconcile/run.py','script',L('只读检查原请求、原作品和平台状态。','Inspect the original request, work and platform state.'),'Skills/结果核验/SKILL.md'),
     feature('group_search',L('群组筛选','Group discovery'),'Capabilities/group_search/capability.json','planned',L('候选与活跃度来自任务条件和页面证据，通用脚本入口待验收。','Group activity evidence comes from the page and task criteria. A common entry point awaits verification.')),
     feature('group_join',L('申请入群','Group membership request'),'Capabilities/group_join/capability.json','planned',L('区分待审核、需问卷和已加入，独立入口待验收。','Track pending, questionnaire-required and joined outcomes. The standalone entry awaits verification.')),
@@ -73,7 +73,7 @@
   const labels = {
     overview:L('架构总览','Architecture'),douyin:L('抖音目录','Douyin'),facebook:L('Facebook 目录','Facebook'),
     title:L('Workstation 架构看板','Workstation architecture'),sub:L('任务编排 · 平台工作包 · APIS 随包运行时','Task coordination · platform work packages · bundled APIS runtime'),
-    scope:L('公开文档快照 · 2026-12-07 · 能力状态按版本与任务分别核验','Public documentation snapshot · 2026-12-07 · Availability varies by build and task'),
+    scope:L('公开文档快照 · 2026-12-09 · 能力状态按版本与任务分别核验','Public documentation snapshot · 2026-12-09 · Availability varies by build and task'),
     deploy:L('分布式部署','Distributed deployment'),client:L('Python 客户端','Python client'),
     work:L('工作如何流转','How work flows'),runtime:L('随包 Python 环境','Bundled Python runtime'),
     tree:L('目录索引','Directory index'),details:L('功能详情','Capability details'),search:L('搜索功能或路径','Search capabilities or paths'),
