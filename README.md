@@ -1,5 +1,7 @@
 # APIS · HIVE Control
 
+[APIS MCP 使用手册](docs/mcp/README.md) · [实机演示](docs/mcp/demo.md) · [工作流程图](docs/mcp/workflow.md)
+
 **Isolated environments for agent-driven browser work, from one computer to a coordinated fleet.**
 
 Designed for multi-platform browser workflows across **Douyin (抖音), Xiaohongshu / RED (小红书), Facebook, Instagram, and more**. Supported operations and validation coverage vary by platform; the current public repository is an initial source publication.
