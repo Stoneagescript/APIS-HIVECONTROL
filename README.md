@@ -1,5 +1,7 @@
 # APIS · HIVE Control
 
+**[APIS Worker · 0.9.0-alpha.25](worker/README.md)** · [下载源码 / Source ZIP](releases/worker/0.9.0-alpha.25/APIS-Worker-0.9.0-alpha.25-public-source.zip) · [API ↔ MCP](worker/API.md) · [智能体接手指南](docs/mcp/agent-handoff.md)
+
 [APIS MCP 使用手册](docs/mcp/README.md) · [实机演示](docs/mcp/demo.md) · [工作流程图](docs/mcp/workflow.md)
 
 **Isolated environments for agent-driven browser work, from one computer to a coordinated fleet.**
@@ -56,7 +58,7 @@ The current operational workflow uses SSH → local APIS. An HTTPS gateway with 
 
 ### Version history and update purpose
 
-APIS **0.4.3 already ran independently**; HIVE was an early concept at that time. Read the [release history and fixes](CHANGELOG.md) for why each update was made, exact compatibility limits, and historical patch downloads through the latest reviewed versions. The latest observed local core is 0.5.7; its generic public upgrade path is not yet established.
+The [Windows Worker snapshot](worker/README.md) now includes the desktop and browser code, the Agent v1 API, 62 MCP operation mappings, the workpack host and publishing scripts. Use the candidate field to identify this build. The host retains the 0.5.7 compatibility number. [Release history](CHANGELOG.md) covers earlier builds and baseline-specific patches, including standalone 0.4.3.
 
 ### Experimental studio and Peila opening — 2026-12-02
 
@@ -70,10 +72,11 @@ These are two exact-baseline, signed **0.5.7 experimental patches**, not a gener
 
 ### Repository status
 
-**This is an initial public source publication, not yet a complete buildable distribution.**
+**The current Worker source preview is 0.9.0-alpha.25.** The internal pilot completed a live publication and a separate read-only native export on one Windows worker. The public snapshot excludes site bindings and private deployment data.
 
 Available now:
 
+- [Worker source and offline checks](worker/README.md), [Agent handoff](docs/mcp/agent-handoff.md) and the [API and MCP table](worker/API.md).
 - Python client and Windows DPAPI credential helpers.
 - Agent command JSON Schema.
 - Reviewed historical patches, update packages, checksums, and per-update fix notes.
@@ -81,12 +84,12 @@ Available now:
 
 Still being prepared:
 
-- Complete desktop/browser and server source, with private historical task identifiers reviewed.
+- Remaining site integrations and installation dependencies.
 - HIVE services, public configuration templates, and deployment tooling.
 - Dependency locks, reproducible builds, fresh-machine installation validation, and release artifacts.
 - A project license and third-party notices.
 
-The source installation declares version `0.5.7`; this is provenance, not a verified GitHub release. No installer or automatic update service is currently provided here. Runtime accounts, cookies, tokens, proxy credentials, signing keys, and private task databases are excluded.
+The source ZIP has SHA-256 `11d4e560c6235b844d05ce897e99539e56b4a435d7864707a1b49903be73f096`. It contains the files under `worker/`. Run `python -I -B -X utf8 worker/verify_source.py` from the extracted directory. A fresh Windows installation still needs its runtime and local configuration. No installer, private credentials or automatic update service are distributed here.
 
 ### Documentation and community
 
@@ -109,7 +112,7 @@ Use Issues for reproducible bugs, design questions, and documentation feedback. 
 
 > 本应用仅用于学习交流；如有人使用本应用进行非法活动，开发者概不负责。
 
-面向**抖音、小红书、Facebook、Instagram 等多平台**的浏览器工作流，提供独立账号环境与受控自动化接口。各平台可用操作和验收范围以实际实现为准；当前公开仓库仍处于首批源码整理阶段。
+面向**抖音、小红书、Facebook、Instagram 等多平台**的浏览器工作流，提供独立账号环境与受控自动化接口。各平台可用操作和验收范围以实际实现为准；当前 Worker 提供脱敏源码预览。
 
 ### 为什么开发 APIS
 
@@ -146,7 +149,7 @@ APIS 负责本机浏览器与受控 API；执行机保留自己的运行环境�
 
 ### 版本演进与更新目的
 
-**APIS 0.4.3已能独立运行，HIVE当时仍是早期理念。** [版本历史与修复说明](CHANGELOG.md)记录每次更新要解决的问题、适用基线、已公开补丁和待整理缺口。当前本机核心观察到0.5.7，通用公开升级链尚未确立，不把专用补丁当作全量更新。
+[APIS Worker 0.9.0-alpha.25](worker/README.md) 是当前执行端源码预览，覆盖浏览器窗口、Agent API、MCP、工作包宿主和发布脚本。识别版本请读取 `apisBrowserCandidate`。宿主保留 `0.5.7` 兼容标识。[版本历史](CHANGELOG.md) 保留从可独立运行的 0.4.3 到历次定向补丁的记录。
 
 ### 实验工作台与佩拉开场 · 2026-12-02
 
@@ -156,11 +159,11 @@ APIS 负责本机浏览器与受控 API；执行机保留自己的运行环境�
 
 ### 当前公开进度
 
-**这是首批源码公开，尚不是完整可构建的发行版。**
+**当前为 0.9.0-alpha.25 源码预览。** 内部试点完成单机真实发布与独立原生表采集。公开副本剔除了站点绑定与私有部署材料。
 
-已公开 Python 客户端、Windows DPAPI 凭据辅助代码、接口 Schema、已审查历史补丁及其校验和，以及每次更新目的、认证和部署等文档。完整桌面端与服务端源码、HIVE 服务、公共配置模板、构建脚本、依赖锁定、全新机器安装验收和安装包仍在整理，许可证和第三方声明也待补齐。
+[下载 Worker 源码](releases/worker/0.9.0-alpha.25/APIS-Worker-0.9.0-alpha.25-public-source.zip) · [离线校验](worker/README.md) · [62 项 API 与 MCP 映射](worker/API.md) · [智能体接手指南](docs/mcp/agent-handoff.md)
 
-来源安装声明版本为 `0.5.7`，不代表已完成 GitHub 正式发版。本仓库目前不提供安装包或自动更新服务；账号、Cookie、令牌、代理密码、签名私钥及私有任务数据库均不上传。
+压缩包 SHA-256 为 `11d4e560c6235b844d05ce897e99539e56b4a435d7864707a1b49903be73f096`。解压后运行 `python -I -B -X utf8 worker/verify_source.py`。完整运行库、安装器、自动更新服务、账号、凭据及私有数据库未随附。HIVE 服务、全新机器安装及长时稳定性需独立验收。
 
 [Workstation 架构看板](docs/workstation-dashboard/README.md)介绍随包 Python、抖音和 Facebook 的工作包。
 

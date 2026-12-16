@@ -1,5 +1,7 @@
 # APIS MCP 使用手册
 
+当前版本请先读 [智能体接手指南](agent-handoff.md)、[Worker 源码与离线检查](../../worker/README.md) 和 [Agent API 与 MCP 映射](../../worker/API.md)。发布阶段工具属于站点业务适配器。下文保留早期部署的使用方法，请按实际工具列表核对。
+
 [工作流程图](workflow.md) · [实机演示与复验](demo.md) · [授权说明](../authentication.md) · [分布式部署](../distributed-deployment.md)
 
 适用于使用 Codex 或 WorkBuddy 操作 Windows 执行机的人员。下文记录 2026-12-10 验收的部署。公开仓库中的 Python SDK、APIS 更新包与现场 MCP 适配器分别交付。本页提供使用文档，不附带内部安装包、凭据或可执行任务。

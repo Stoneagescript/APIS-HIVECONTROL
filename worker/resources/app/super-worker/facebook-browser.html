@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Facebook · APIS</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef1f5;--surface:#fff;--fg:#253241;--muted:#536578;--border:#ccd5de;--active:#1c62cf;font:14px "Segoe UI","Microsoft YaHei",sans-serif;color:var(--fg);background:var(--surface)}
+@media(prefers-color-scheme:dark){:root{--bg:#20252c;--surface:#2b323b;--fg:#edf1f7;--muted:#b2becd;--border:#46515e;--active:#8fbaff}}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit;color:inherit}button{background:transparent;border:0;cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--active);outline-offset:-2px}button:disabled{opacity:.35;cursor:default}
+header,form,#tabs,.tab{display:flex;align-items:center;min-width:0}header,form{height:44px}header{padding:4px 8px 0;background:var(--bg);gap:5px}#tabs{overflow-x:auto;scrollbar-width:none;gap:3px}.tab{height:36px;border-radius:9px 9px 0 0;max-width:216px;min-width:88px}.tab.selected{background:var(--surface);box-shadow:inset 0 2px var(--active)}.name{min-width:45px;max-width:170px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;text-align:left;padding:7px 8px;flex:1}.close{border-radius:5px;margin-right:4px;min-width:24px;height:24px}
+.icon{flex:0 0 32px;width:32px;height:32px;border-radius:7px;font-size:20px;line-height:1}.icon:hover:enabled,.close:hover{background:var(--border)}form{padding:4px 10px;gap:3px;border-bottom:1px solid var(--border);background:var(--surface)}input{margin-left:5px;flex:1;min-width:0;height:32px;background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:0 13px}#error{position:fixed;right:12px;top:47px;max-width:60%;background:var(--surface);color:var(--fg);border-radius:4px;padding:5px;pointer-events:none}#error:empty{display:none}
+</style>
+<script src="./facebook-browser.js" defer></script>
+</head>
+<body>
+<header><div id="tabs" role="tablist" aria-label="Facebook 标签页"></div><button class="icon" id="new" type="button" aria-label="新建标签页" title="新建标签页 (Ctrl+T)">+</button></header>
+<form id="navigation" aria-label="浏览器导航"><button class="icon" type="button" id="back" title="后退 (Alt+←)" aria-label="后退" disabled>←</button><button class="icon" type="button" id="forward" title="前进 (Alt+→)" aria-label="前进" disabled>→</button><button class="icon" type="button" id="reload" aria-label="刷新" title="刷新 (Ctrl+R)">↻</button><input id="address" aria-label="网址" placeholder="输入网址" autocomplete="off" spellcheck="false" dir="ltr"></form><span id="error" role="status" aria-live="polite"></span>
+</body></html>

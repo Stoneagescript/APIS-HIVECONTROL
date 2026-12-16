@@ -1,0 +1,32 @@
+// Opt-in local HTTP/CDP metadata observer. Never intercepts or rewrites traffic.
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const readable=new Set(['user-agent','accept-language','sec-ch-ua','sec-ch-ua-mobile','sec-ch-ua-platform','sec-ch-ua-full-version-list','sec-ch-ua-platform-version','sec-ch-ua-arch','sec-ch-ua-bitness','sec-ch-ua-model','sec-fetch-site','sec-fetch-mode','sec-fetch-dest','sec-fetch-user','content-type','content-length','content-encoding','accept-encoding','cache-control','pragma','server']);
+function safeURL(value){try{const u=new URL(value);if(!['http:','https:','ws:','wss:'].includes(u.protocol))return {scheme:u.protocol};return {origin:u.origin,path:u.pathname.replace(/[A-Za-z0-9_=-]{48,}/g,'[redacted]'),queryKeys:[...new Set(u.searchParams.keys())].slice(0,40),queryValues:'omitted',fragment:'omitted'};}catch{return {invalid:true};}}
+function headers(input={}){return Object.fromEntries(Object.entries(input).slice(0,150).map(([key,value])=>{key=key.toLowerCase();return [key,readable.has(key)?String(value).slice(0,1500):['origin','referer','location'].includes(key)?safeURL(String(value)):'[redacted]'];}));}
+function bodyShape(value){if(typeof value!=='string')return undefined;const shape={bytes:Buffer.byteLength(value),values:'omitted'};try{const obj=JSON.parse(value);shape.format='json';shape.keys=obj&&typeof obj==='object'&&!Array.isArray(obj)?Object.keys(obj).slice(0,60):[];}catch{shape.format='uninspected';}return shape;}
+function pageSignals(){return {userAgent:navigator.userAgent,platform:navigator.platform,webdriver:navigator.webdriver,languages:[...navigator.languages],timezone:Intl.DateTimeFormat().resolvedOptions().timeZone,userAgentData:navigator.userAgentData?.toJSON?.()||null,screen:{width:screen.width,height:screen.height,depth:screen.colorDepth},viewport:{width:innerWidth,height:innerHeight,dpr:devicePixelRatio},hardwareConcurrency:navigator.hardwareConcurrency,deviceMemory:navigator.deviceMemory};}
+class NetworkDiagnostics{
+ constructor(context,root,{maxBytes=4*1024*1024}={}){this.context=context;this.root=root;this.maxBytes=maxBytes;this.enabled=false;this.bytes=0;this.events=0;this.bindings=new Map();this.file=null;this.error=null;this.limited=false;}
+ status(){return {supported:true,enabled:this.enabled,events:this.events,bytes:this.bytes,maxBytes:this.maxBytes,file:this.file,limited:this.limited,error:this.error,redacted:true,scope:'HTTP metadata and page signals; no bodies, Cookie values, WebSocket frames or TLS fingerprint capture'};}
+ write(event){if(!this.enabled)return;try{const line=JSON.stringify({at:new Date().toISOString(),...event})+'\n',size=Buffer.byteLength(line);if(this.bytes+size>this.maxBytes){this.enabled=false;this.limited=true;return;}fs.appendFileSync(this.file,line);this.bytes+=size;this.events++;}catch{this.error='diagnostic_write_failed';this.enabled=false;}}
+ async signals(page){if(!this.enabled||page.wc.isDestroyed())return;try{const value=await page.evaluateExpression(`(${pageSignals.toString()})()`);this.write({type:'page-signals',pageId:page.wc.id,url:safeURL(page.wc.getURL()),value});}catch{this.write({type:'page-signals-unavailable',pageId:page.wc.id});}}
+ event(page,method,p){if(!this.enabled)return;const common={pageId:page.wc.id,requestId:p.requestId};
+  if(method==='Network.requestWillBeSent')this.write({...common,type:'request',method:p.request.method,url:safeURL(p.request.url),resourceType:p.type,headers:headers(p.request.headers),body:bodyShape(p.request.postData),hasBody:!!p.request.hasPostData,initiatorType:p.initiator?.type,redirectStatus:p.redirectResponse?.status});
+  else if(method==='Network.requestWillBeSentExtraInfo')this.write({...common,type:'request-extra-headers',headers:headers(p.headers)});
+  else if(method==='Network.responseReceived')this.write({...common,type:'response',url:safeURL(p.response.url),status:p.response.status,protocol:p.response.protocol,mimeType:p.response.mimeType,fromDiskCache:!!p.response.fromDiskCache,fromServiceWorker:!!p.response.fromServiceWorker,headers:headers(p.response.headers),tls:p.response.securityDetails?{protocol:p.response.securityDetails.protocol,cipher:p.response.securityDetails.cipher}:undefined});
+  else if(method==='Network.responseReceivedExtraInfo')this.write({...common,type:'response-extra-headers',status:p.statusCode,headers:headers(p.headers)});
+  else if(method==='Network.loadingFinished')this.write({...common,type:'finished',encodedDataLength:p.encodedDataLength});
+  else if(method==='Network.loadingFailed')this.write({...common,type:'failed',error:/^net::[A-Z0-9_]+$/.test(p.errorText||'')?p.errorText:'network_error',blockedReason:p.blockedReason,canceled:!!p.canceled});
+ }
+ async attach(page){if(this.bindings.has(page))return;const callback=(_e,method,p)=>{try{this.event(page,method,p);}catch{this.error='diagnostic_event_unavailable';}},ready=()=>this.signals(page);
+  page.wc.debugger.on('message',callback);page.wc.on('dom-ready',ready);this.bindings.set(page,{callback,ready});
+  if(this.enabled)await page.wc.debugger.sendCommand('Network.enable');
+ }
+ async start(){if(this.enabled)return this.status();fs.mkdirSync(this.root,{recursive:true});const existing=fs.readdirSync(this.root).filter(n=>/^[0-9T:.Z-]+-[a-f0-9]{6}\.jsonl$/.test(n)).sort();while(existing.length>=3)fs.unlinkSync(path.join(this.root,existing.shift()));this.file=path.join(this.root,new Date().toISOString().replace(/[:.]/g,'-')+'-'+crypto.randomBytes(3).toString('hex')+'.jsonl');fs.writeFileSync(this.file,'',{flag:'wx'});this.enabled=true;this.bytes=0;this.events=0;this.error=null;this.limited=false;
+  this.write({type:'start',schema:1,chromiumVersion:process.versions.chrome,electronVersion:process.versions.electron,policy:'native; no UA, locale or timezone override; credentials and body values omitted'});
+  try{for(const page of this.context.pages()){await this.attach(page);await page.wc.debugger.sendCommand('Network.enable');await this.signals(page);}}catch{this.write({type:'start-incomplete'});this.enabled=false;this.error='diagnostic_start_failed';throw Error('网络诊断未完全启动，请查看记录后重试');}return this.status();
+ }
+ stop(){this.write({type:'stop'});this.enabled=false;return this.status();}
+ close(){this.stop();for(const [page,{callback,ready}] of this.bindings){if(!page.wc.isDestroyed()){page.wc.debugger.removeListener('message',callback);page.wc.removeListener('dom-ready',ready);}}this.bindings.clear();}
+}
+module.exports={NetworkDiagnostics,headers,safeURL,bodyShape};

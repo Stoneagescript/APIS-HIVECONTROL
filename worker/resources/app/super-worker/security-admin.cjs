@@ -1,0 +1,9 @@
+// Trusted local OS-user administration. Never exposed through the loopback HTTP API.
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const root=path.resolve(process.argv[2]||''),action=process.argv[3];
+try{if(['ledger-capacity-read','ledger-capacity-set'].includes(action)){if(!process.argv[2])throw Error('data root required');const cap=require('./security-store.cjs').ledgerCapacity;console.log(JSON.stringify(action==='ledger-capacity-read'?{configuration:cap.load(root)}:cap.configure(root,JSON.parse(fs.readFileSync(0,'utf8')))));}
+else{if(!process.argv[2]||!['issue','revoke','grant','revoke-grant','issue-recovery','list'].includes(action))throw Error('usage: security-admin <data-root> issue|revoke|grant|list (JSON stdin)');const {SecurityStore}=require('./security-store.cjs');const store=new SecurityStore(root),input=action==='list'?{}:JSON.parse(fs.readFileSync(0,'utf8'));
+ if(action==='issue'){if(typeof input.tokenFile!=='string'||!path.isAbsolute(input.tokenFile)||fs.existsSync(input.tokenFile))throw Error('new absolute tokenFile required');const {tokenFile,...spec}=input,result=store.issue(spec);const r=spawnSync('python',[path.join(__dirname,'protect.py'),'seal'],{input:result.token,windowsHide:true});if(r.status)throw Error('credential_protection_failed');fs.writeFileSync(tokenFile,r.stdout,{flag:'wx',mode:0o600});console.log(JSON.stringify({credential:result.principal,tokenFile}));}
+ else if(action==='issue-recovery'){store.permits({id:input.principal_id},'account.recover_renderer',input.account_id);console.log(JSON.stringify(require('./security-store.cjs').rendererRecovery.issue(root,input)));}
+ else console.log(JSON.stringify(action==='list'?store.list():action==='grant'?store.grant(input):action==='revoke-grant'?store.revokeGrant(input.id):store.revoke(input.id)));
+}}catch(e){console.log(JSON.stringify({status:'rejected',code:e.code||'admin_input_failed'}));process.exitCode=1;}

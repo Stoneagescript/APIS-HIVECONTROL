@@ -1,0 +1,17 @@
+{
+  "name": "apis-hive-browser",
+  "productName": "APIS",
+  "version": "0.5.7",
+  "main": "bootstrap.cjs",
+  "components": {
+    "ledger_capacity": "r2-cleanup-reserve",
+    "facebookMedia": "r1",
+    "facebookCameraFrame": "r1",
+    "facebookZhCN": "r1",
+    "douyinTopicRead": "structure-outline-r1",
+    "douyinForeground": "standard-win32-5s",
+    "exitPreview": "bounded-diagnostics"
+  },
+  "apisInstanceIsolation": "r5-scoped-resident",
+  "apisBrowserCandidate": "0.9.0-alpha.25"
+}

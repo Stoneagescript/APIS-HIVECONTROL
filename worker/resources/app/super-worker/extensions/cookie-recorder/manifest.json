@@ -1,0 +1,1 @@
+{"id":"apis-cookie-recorder","name":"APIS Cookie 记录器","version":"1.0.0","type":"apis-native-extension","entry":"index.cjs","capabilities":["active-tab.cookies.read","active-tab.cookies.observe","encrypted-snapshot.write"],"defaultEnabled":false}

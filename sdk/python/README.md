@@ -1,5 +1,7 @@
 # Python 客户端
 
+当前接口定义与 [Worker](../../worker/README.md) 同步。可从 [62 项 API 与 MCP 映射](../../worker/API.md) 核对参数和权限。[智能体接手指南](../../docs/mcp/agent-handoff.md) 说明原请求核验和状态交接。
+
 保留原安装的相对布局，使用 Python 标准库，无需安装第三方 Python 包。DPAPI 凭据调用需要 Windows 和签发时的当前用户。本目录仅为客户端，不能启动 APIS 服务。
 
 在 super-worker 目录执行：

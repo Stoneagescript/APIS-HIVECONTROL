@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "apis-agent": {
+      "command": "C:/APIS-Example/mcp-env/Scripts/python.exe",
+      "args": [
+        "-I",
+        "-B",
+        "C:/APIS-Example/worker/resources/app/super-worker/agent-mcp/serve.py",
+        "--data-root",
+        "C:/APIS-Example/worker/data",
+        "--port",
+        "8791",
+        "--credential-file",
+        "C:/APIS-Example/private/operator.dpapi"
+      ]
+    },
+    "apis-workpacks": {
+      "command": "C:/APIS-Example/mcp-env/Scripts/python.exe",
+      "args": [
+        "-I",
+        "-B",
+        "C:/APIS-Example/worker/resources/app/super-worker/workpack-host/serve.py"
+      ],
+      "env": {
+        "APIS_WORKPACK_ENDPOINT": "http://127.0.0.1:18881/v1/workpack/run",
+        "APIS_WORKPACK_REGISTRATIONS": "C:/APIS-Example/private/registrations.json"
+      }
+    }
+  }
+}

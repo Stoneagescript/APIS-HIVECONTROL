@@ -1,5 +1,11 @@
 # APIS release history / APIS 版本历史
 
+## 2026-12-16 · APIS Worker 0.9.0-alpha.25
+
+- [Worker source](worker/README.md) includes the browser host, Agent API, [62 MCP mappings](worker/API.md), signed workpack supervision and publishing scripts. [Agent handoff](docs/mcp/agent-handoff.md) covers recovery and evidence. Source preview for the 1.0 beta track. Host compatibility remains 0.5.7.
+- A single internal worker completed a live publication, platform confirmation and native export alongside an independent browser instance. The public derivative was checked offline. Full installation and 24-hour stability are still unverified.
+- [执行端源码](worker/README.md) 包含浏览器、接口、MCP、工作包管理与脚本。签名工作包可通过子进程切换。涉及主进程的升级仍需维护退出。这次单机试点完成真实发布、公开状态核验和原生表采集。公开副本做过离线检查，尚未完成全新安装及 24 小时稳定性验收。
+
 ## 2026-12-03 — Contextual actions and studio refinements / 功能归位与界面修正
 
 - **[Contextual actions](releases/experimental/2026-12-03-dispersed-actions):** remove the standalone seven-button block below CREATE and move the original controls into Import, Accounts, Environment and Extensions. Reclaim creation space; preserve handlers. Fifteen compiled frontend/backend checks and an actual installed-window capture verified the result.
@@ -60,7 +66,7 @@ Download the historical files from the [archive directory](releases/archive). Se
 
 **APIS 0.4.3 已经能够独立运行。当时 HIVE 仍是原始协调理念，并不是运行 APIS 的前提。** 这一历史起点由维护者确认。0.4.3以前的版本不纳入本次上传。
 
-本页解释各次更新的目的、修复问题和适用边界。当前本机观察到的核心版本是0.5.7，但部分后续同版本补丁面向特定安装或历史任务，不能冒充通用更新。以下历史包也不组成一条已经完整验收的0.4.3→0.5.7连续升级链。
+本页解释各次更新的目的、修复问题和适用边界。下列历史补丁面向当时的 0.5.7 及更早安装，适用范围取决于原文件版本。以下历史包也不组成一条已经完整验收的0.4.3→0.5.7连续升级链。
 
 ### 为什么出现较大版本更新
 
