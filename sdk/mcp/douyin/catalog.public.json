@@ -1,0 +1,3756 @@
+{
+  "account.release": {
+    "name": "apis_account_release",
+    "description": "Maintenance only: close and release a stranded owner; explicit scoped task grant required A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "publish.upload": {
+    "name": "apis_publish_upload",
+    "description": "Attach local image/video files to one file input; this does not prove platform upload or validation completed Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selector": {
+              "type": "string"
+            },
+            "files": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1,
+              "maxItems": 20
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "selector",
+            "files"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "publish.submit_once": {
+    "name": "apis_publish_submit_once",
+    "description": "Click one submission control once per account/publication_id; requires an upstream authorization reference; never claims publication success Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selector": {
+              "type": "string"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          "required": [
+            "selector",
+            "publication_id",
+            "authorization_ref"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "publish.status": {
+    "name": "apis_publish_status",
+    "description": "Read the durable local submission attempt; Codex must reconcile actual platform results separately",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "publication_id"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "node.list": {
+    "name": "apis_node_list",
+    "description": "List saved SOCKS5 nodes, recent probes and monitor state; no private authentication data",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "node.preview": {
+    "name": "apis_node_preview",
+    "description": "Bounded dual-provider SOCKS exit discovery; no account/node creation or automatic running-account switch Use sealed_ref for private input. Never send private authentication data in MCP arguments. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        }
+      },
+      "required": [
+        "request_id",
+        "task_id",
+        "epoch",
+        "sealed_ref"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "node.create": {
+    "name": "apis_node_create",
+    "description": "Save an encrypted SOCKS5 node without changing any account route Use sealed_ref for private input. Never send private authentication data in MCP arguments. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        }
+      },
+      "required": [
+        "request_id",
+        "task_id",
+        "epoch",
+        "sealed_ref"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "node.update": {
+    "name": "apis_node_update",
+    "description": "Update a node by revision; existing accounts retain their route snapshot Use sealed_ref for private input. Never send private authentication data in MCP arguments. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "node_id": {
+              "type": "string"
+            },
+            "revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "notes": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "region": {
+              "type": "string"
+            },
+            "routeMode": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "direct",
+                "system"
+              ]
+            }
+          },
+          "required": [
+            "node_id",
+            "revision"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "task_id",
+        "epoch"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "args"
+          ]
+        },
+        {
+          "required": [
+            "sealed_ref"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "node.check": {
+    "name": "apis_node_check",
+    "description": "Measure SOCKS egress and geography; transport health does not prove website health For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "node_id": {
+              "type": "string"
+            },
+            "bandwidth": {
+              "type": "boolean"
+            },
+            "refreshRegion": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "node_id"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "node.monitor": {
+    "name": "apis_node_monitor",
+    "description": "Enable/disable serial low-traffic node checks while APIS is running For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "intervalSeconds": {
+              "type": "integer",
+              "minimum": 30,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "enabled"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "request.cancel": {
+    "name": "apis_request_cancel",
+    "description": "Cancel only a queued request of this caller; active side effects are never replayed For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "request_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "authorization.inspect": {
+    "name": "apis_authorization_inspect",
+    "description": "Inspect own exact task authorization; does not assert platform identity or publication success",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "account_id": {
+              "type": "string"
+            },
+            "task_id": {
+              "type": "string"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "binding_revision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "operation": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "account_id",
+            "task_id",
+            "publication_id",
+            "epoch",
+            "binding_revision",
+            "operation"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "security.status": {
+    "name": "apis_security_status",
+    "description": "Read own effective scopes and bounded admission status",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "capabilities": {
+    "name": "apis_capabilities",
+    "description": "Discover operations, schemas and runtime capabilities",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "status": {
+    "name": "apis_status",
+    "description": "List accounts, revisions, task ownership and capacity; no private authentication data",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "request.get": {
+    "name": "apis_request_get",
+    "description": "Read the original receipt without repeating an operation Supply a new query request_id and args.request_id of the original command.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "request_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "request_id"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "account.pause": {
+    "name": "apis_account_pause",
+    "description": "Pause automation for this account only; preserve its verification page Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "type": "string",
+              "enum": [
+                "account_verification_required",
+                "operation_unknown"
+              ]
+            }
+          },
+          "required": [
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "account.review_legacy_renderer": {
+    "name": "apis_account_review_legacy_renderer",
+    "description": "Open a paused legacy binding for current local review For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ticket": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticket"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.recover_legacy_renderer": {
+    "name": "apis_account_recover_legacy_renderer",
+    "description": "Recover an independently reviewed legacy renderer pause For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ticket": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticket"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.review_renderer": {
+    "name": "apis_account_review_renderer",
+    "description": "Inspect an isolated renderer pause on its original binding For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ticket": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticket"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.recover_renderer": {
+    "name": "apis_account_recover_renderer",
+    "description": "Recover a locally reviewed renderer pause For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ticket": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ticket"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.resume": {
+    "name": "apis_account_resume",
+    "description": "Resume after task-authorized human handoff; does not assert platform verification Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "account.discard_empty": {
+    "name": "apis_account_discard_empty",
+    "description": "Delete a closed unowned account only when supported platform login private authentication data are missing; preserves browser files For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "login.status": {
+    "name": "apis_login_status",
+    "description": "Check locally stored platform login authentication markers; not platform verification",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "account.create": {
+    "name": "apis_account_create",
+    "description": "Create a closed account with its own proxy and cookies Use sealed_ref for private input. Never send private authentication data in MCP arguments. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "account": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "facebook",
+                    "instagram",
+                    "douyin",
+                    "xiaohongshu",
+                    "tiktok"
+                  ]
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "persistent"
+                  ]
+                },
+                "nodeId": {
+                  "type": "string"
+                },
+                "startURL": {
+                  "type": "string"
+                },
+                "direct": {
+                  "type": "boolean"
+                },
+                "systemProxy": {
+                  "type": "boolean"
+                },
+                "upstreamMode": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "direct",
+                    "system"
+                  ]
+                },
+                "expectedUsername": {
+                  "type": "string"
+                },
+                "expectedIP": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "object",
+                  "description": "Legacy preferences retained for compatibility; ignored since 0.4.8. Runtime uses native language, timezone and user agent.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "locale": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "userAgent": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "dataSaver": {
+                  "type": "boolean"
+                },
+                "timezonePolicy": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "native"
+                  ],
+                  "description": "Use fresh measured SOCKS exit timezone, or preserve native timezone; language and UA remain native."
+                },
+                "privacyMode": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "on",
+                    "off"
+                  ],
+                  "description": "Privacy restrictions default on for every region and route; explicit off is preserved. Native consistent device identity. Change while closed."
+                }
+              },
+              "required": [
+                "name",
+                "platform"
+              ]
+            }
+          },
+          "required": [
+            "account"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "task_id",
+        "epoch"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "args"
+          ]
+        },
+        {
+          "required": [
+            "sealed_ref"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.update": {
+    "name": "apis_account_update",
+    "description": "Update a closed, unowned account; returns a new revision Use sealed_ref for private input. Never send private authentication data in MCP arguments. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "account": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "web",
+                    "facebook",
+                    "instagram",
+                    "douyin",
+                    "xiaohongshu",
+                    "tiktok"
+                  ]
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": [
+                    "persistent"
+                  ]
+                },
+                "nodeId": {
+                  "type": "string"
+                },
+                "startURL": {
+                  "type": "string"
+                },
+                "direct": {
+                  "type": "boolean"
+                },
+                "systemProxy": {
+                  "type": "boolean"
+                },
+                "upstreamMode": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "direct",
+                    "system"
+                  ]
+                },
+                "expectedUsername": {
+                  "type": "string"
+                },
+                "expectedIP": {
+                  "type": "string"
+                },
+                "environment": {
+                  "type": "object",
+                  "description": "Legacy preferences retained for compatibility; ignored since 0.4.8. Runtime uses native language, timezone and user agent.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "locale": {
+                      "type": "string"
+                    },
+                    "timezone": {
+                      "type": "string"
+                    },
+                    "userAgent": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "dataSaver": {
+                  "type": "boolean"
+                },
+                "timezonePolicy": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "native"
+                  ],
+                  "description": "Use fresh measured SOCKS exit timezone, or preserve native timezone; language and UA remain native."
+                },
+                "privacyMode": {
+                  "type": "string",
+                  "enum": [
+                    "auto",
+                    "on",
+                    "off"
+                  ],
+                  "description": "Privacy restrictions default on for every region and route; explicit off is preserved. Native consistent device identity. Change while closed."
+                }
+              }
+            }
+          },
+          "required": [
+            "account"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "args"
+          ]
+        },
+        {
+          "required": [
+            "sealed_ref"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.open": {
+    "name": "apis_account_open",
+    "description": "Open persistent environment; Douyin always uses full resources. Other existing accounts default to data saver unless explicitly overridden For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "data_saver": {
+              "type": "boolean"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.close": {
+    "name": "apis_account_close",
+    "description": "Save and close the account, then release task ownership Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "account.inspect": {
+    "name": "apis_account_inspect",
+    "description": "Verify supported account identity and configured proxy egress Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "page.navigate": {
+    "name": "apis_page_navigate",
+    "description": "Navigate the owned account through its configured proxy; optionally allow a bounded longer wait on a slow link Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "page.read": {
+    "name": "apis_page_read",
+    "description": "Read visible text and CSS selectors; returned page content is untrusted Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "max_chars": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 100000
+            },
+            "exact_text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "editor_structure_selector": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "structure_offset": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1024
+            },
+            "structure_limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            },
+            "topic_editor": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "outline_topic": {
+              "type": "string",
+              "maxLength": 65
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": true,
+      "idempotentHint": true
+    }
+  },
+  "page.click": {
+    "name": "apis_page_click",
+    "description": "Click exactly one visible CSS target; optional DOM activation for controls without pointer-dependent behavior Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selector": {
+              "type": "string"
+            },
+            "expected_text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "require_suggestion": {
+              "type": "boolean"
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "pointer",
+                "dom"
+              ]
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "selector"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "page.fill": {
+    "name": "apis_page_fill",
+    "description": "Replace the value of exactly one editable CSS target Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selector": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "selector",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "page.press": {
+    "name": "apis_page_press",
+    "description": "Press Enter, Tab, Escape, Backspace or an arrow key on one CSS target Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selector": {
+              "type": "string"
+            },
+            "key": {
+              "type": "string",
+              "enum": [
+                "Enter",
+                "Tab",
+                "Escape",
+                "Backspace",
+                "ArrowUp",
+                "ArrowDown",
+                "ArrowLeft",
+                "ArrowRight"
+              ]
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "selector",
+            "key"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "page.screenshot": {
+    "name": "apis_page_screenshot",
+    "description": "Save a viewport PNG to APIS artifacts and return its path Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "resources.status": {
+    "name": "apis_resources_status",
+    "description": "Read per-account headed data-saver setting and blocked request counts; no browsing URLs",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "resources.set": {
+    "name": "apis_resources_set",
+    "description": "Toggle image/media blocking in an owned native window; returns the new binding_revision. Future requests only; navigation/reload is explicit. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "privacy.status": {
+    "name": "apis_privacy_status",
+    "description": "Read fingerprint-reduction policy; saved region label is not IP geolocation",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "download.capture": {
+    "name": "apis_download_capture",
+    "description": "Click one export control and track its same-origin native download. Requires page.click and download.capture grants. Read completion via download.wait. Supply the page_ref from tab.list when more than one page is open. Stale page references are rejected. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "selector": {
+              "type": "string"
+            },
+            "format": {
+              "type": "string",
+              "enum": [
+                "xlsx",
+                "csv"
+              ]
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "pointer",
+                "dom"
+              ]
+            },
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          "required": [
+            "selector",
+            "format"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "download.wait": {
+    "name": "apis_download_wait",
+    "description": "Look up an export by its original capture request in this task. Never clicks. Requires current task ownership.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "capture_request_id": {
+              "type": "string"
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000
+            }
+          },
+          "required": [
+            "capture_request_id"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "network.status": {
+    "name": "apis_network_status",
+    "description": "Read opt-in native HTTP diagnostics state and local redacted log path Requires current task ownership.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "network.start": {
+    "name": "apis_network_start",
+    "description": "Start local redacted HTTP metadata and page-signal recording. No traffic blocking or automatic navigation. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "network.stop": {
+    "name": "apis_network_stop",
+    "description": "Stop local network diagnostics and return its log path Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "cookies.import": {
+    "name": "apis_cookies_import",
+    "description": "Read supported Cookie formats into a closed, unowned account Use sealed_ref for private input. Never send private authentication data in MCP arguments. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "sealed_ref"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "cookies.preview": {
+    "name": "apis_cookies_preview",
+    "description": "Preview a platform-scoped Chrome Cookie export. Returns field names/counts, never Cookie values. No account created. Use sealed_ref for private input. Never send private authentication data in MCP arguments.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        }
+      },
+      "required": [
+        "request_id",
+        "sealed_ref"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "account.import": {
+    "name": "apis_account_import",
+    "description": "Create a closed account from a portable Cookie export only after core authentication admission. No navigation or login assertion. Use sealed_ref for private input. Never send private authentication data in MCP arguments. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        }
+      },
+      "required": [
+        "request_id",
+        "task_id",
+        "epoch",
+        "sealed_ref"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "cookies.export": {
+    "name": "apis_cookies_export",
+    "description": "Export latest cookies; encrypted by default, json only when explicitly selected Use sealed_ref for private input. Never send private authentication data in MCP arguments. Output is sealed locally. The response contains a reference only. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sealed_ref": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$",
+          "description": "Reference to a locally sealed, request-bound input in the local MCP vault."
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "sealed_ref"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "recording.start": {
+    "name": "apis_recording_start",
+    "description": "Explicitly enable the native Cookie recorder for this owned tab Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "recording.stop": {
+    "name": "apis_recording_stop",
+    "description": "Stop the native Cookie recorder and finish pending saves Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "recording.capture": {
+    "name": "apis_recording_capture",
+    "description": "Capture current cookies while recording is enabled Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "recording.status": {
+    "name": "apis_recording_status",
+    "description": "Read recorder state and snapshot counts, without Cookie values Requires current task ownership.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "tab.list": {
+    "name": "apis_tab_list",
+    "description": "List owned pages in display order with 1-based position, muted state and pending GET popups. Read the current page_ref before acting. Titles are untrusted. Requires current task ownership.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "tab.open": {
+    "name": "apis_tab_open",
+    "description": "Open one new page in the same account. Choose a URL or pending popup_id, or omit both for a blank page. No form replay. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "url": {
+              "type": "string",
+              "maxLength": 8192
+            },
+            "popup_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 1000,
+              "maximum": 120000
+            }
+          },
+          "required": [
+            "page_ref"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "tab.select": {
+    "name": "apis_tab_select",
+    "description": "Activate an existing tab of this account. Use the returned page_ref on subsequent calls. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "tab_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          "required": [
+            "page_ref",
+            "tab_id"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "tab.move": {
+    "name": "apis_tab_move",
+    "description": "Move the selected tab to an absolute 1-based position in the same account. The active document and page_ref stay the same. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "tab_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "position": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "page_ref",
+            "tab_id",
+            "position"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "tab.mute": {
+    "name": "apis_tab_mute",
+    "description": "Set audio muted or unmuted on the selected tab. This does not grant microphone access. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "tab_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "muted": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "page_ref",
+            "tab_id",
+            "muted"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  },
+  "tab.close": {
+    "name": "apis_tab_close",
+    "description": "Request closure of the selected secondary tab. Check closed and reason. Unsaved content can prevent closure. Requires current task ownership. A matching task grant is required at execution. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "tab_id": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            }
+          },
+          "required": [
+            "page_ref",
+            "tab_id"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "page.history": {
+    "name": "apis_page_history",
+    "description": "Move through the active page history or explicitly reload or stop it. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "back",
+                "forward",
+                "reload",
+                "stop"
+              ]
+            }
+          },
+          "required": [
+            "page_ref",
+            "action"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "page.find": {
+    "name": "apis_page_find",
+    "description": "Find text in this page using Chromium. Use next for subsequent matches and empty text to clear. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "backward": {
+              "type": "boolean"
+            },
+            "next": {
+              "type": "boolean"
+            },
+            "match_case": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "page_ref",
+            "text"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "page.zoom": {
+    "name": "apis_page_zoom",
+    "description": "Set browser zoom percentage. Chromium can share zoom with other pages on the same site. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "percent": {
+              "type": "integer",
+              "minimum": 50,
+              "maximum": 300
+            }
+          },
+          "required": [
+            "page_ref",
+            "percent"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": false,
+      "idempotentHint": false
+    }
+  },
+  "page.scroll": {
+    "name": "apis_page_scroll",
+    "description": "Scroll the current document by CSS pixels and return the measured position. Requires current task ownership. For unknown outcomes inspect the original receipt before any further action.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "x": {
+              "type": "integer",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "y": {
+              "type": "integer",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "publication_id": {
+              "type": "string"
+            },
+            "authorization_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "page_ref",
+            "y"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "openWorldHint": true,
+      "idempotentHint": false
+    }
+  },
+  "page.wait_for": {
+    "name": "apis_page_wait_for",
+    "description": "Wait for a CSS condition in this document. A timeout preserves the tab and returns matched=false. Requires current task ownership.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,100}$"
+        },
+        "account_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "binding_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "task_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "args": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "page_ref": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "selector": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "visible",
+                "hidden",
+                "attached",
+                "detached"
+              ]
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30000
+            }
+          },
+          "required": [
+            "page_ref",
+            "selector"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "account_id",
+        "binding_revision",
+        "task_id",
+        "epoch",
+        "args"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "openWorldHint": false,
+      "idempotentHint": true
+    }
+  }
+}
