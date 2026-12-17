@@ -1,0 +1,10 @@
+{
+  "workers": {
+    "demo-node": {
+      "version": "demo",
+      "accounts": [
+        "demo-account"
+      ]
+    }
+  }
+}
