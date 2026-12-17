@@ -1,5 +1,7 @@
 # APIS MCP 使用手册
 
+[MCP 与 API 调用入门](agent-v1/README.md) · [可搜索的离线手册](agent-v1/APIS-MCP-API.html) · [MCP 配置示例](agent-v1/mcp.example.json)
+
 当前版本请先读 [智能体接手指南](agent-handoff.md)、[Worker 源码与离线检查](../../worker/README.md) 和 [Agent API 与 MCP 映射](../../worker/API.md)。发布阶段工具属于站点业务适配器。下文保留早期部署的使用方法，请按实际工具列表核对。
 
 [工作流程图](workflow.md) · [实机演示与复验](demo.md) · [授权说明](../authentication.md) · [分布式部署](../distributed-deployment.md)

@@ -1,5 +1,9 @@
 # APIS · HIVE Control
 
+**[APIS Worker · 0.9.0-alpha.26 源码预览 / Source preview](releases/worker/0.9.0-alpha.26/README.md)** · [下载源码 ZIP / Download source](releases/worker/0.9.0-alpha.26/APIS-Worker-0.9.0-alpha.26-public-source.zip?raw=1) · [SHA-256](releases/worker/0.9.0-alpha.26/SHA256SUMS.txt)
+
+[MCP 与 API 调用入门](docs/mcp/agent-v1/README.md) · [可搜索的离线手册](docs/mcp/agent-v1/APIS-MCP-API.html) · [MCP 配置示例](docs/mcp/agent-v1/mcp.example.json)
+
 **[APIS Worker · 0.9.0-alpha.25](worker/README.md)** · [下载源码 / Source ZIP](releases/worker/0.9.0-alpha.25/APIS-Worker-0.9.0-alpha.25-public-source.zip) · [API ↔ MCP](worker/API.md) · [智能体接手指南](docs/mcp/agent-handoff.md)
 
 [APIS MCP 使用手册](docs/mcp/README.md) · [实机演示](docs/mcp/demo.md) · [工作流程图](docs/mcp/workflow.md)

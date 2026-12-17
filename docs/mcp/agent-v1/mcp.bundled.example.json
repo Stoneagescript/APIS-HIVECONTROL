@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "apis-agent": {
+      "command": "C:/APIS-Example/worker/runtime/python/python.exe",
+      "args": [
+        "-I",
+        "-B",
+        "-S",
+        "-X",
+        "utf8",
+        "-u",
+        "C:/APIS-Example/worker/MCP7891.py",
+        "C:/APIS-Example/private/operator.dpapi"
+      ]
+    }
+  }
+}
